@@ -1,0 +1,279 @@
+{
+  "edition_id": "ed_20261212_174224_b0f4d9",
+  "title": "SignalLedger Startup Intelligence Digest — 2026-12-12",
+  "generated_at": "2026-12-12T17:42:24.369926Z",
+  "sections": {
+    "Fundraising": [
+      {
+        "source_urls": [
+          "https://news.ycombinator.com/item?id=42391001",
+          "https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a"
+        ],
+        "outlets": [
+          "Hacker News",
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_8c5e8db0fdeb",
+        "published_at": "2026-12-12T14:20:00Z",
+        "confidence": 0.93,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'AetherCompute' and '$18M' (18m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.9185,
+        "score_breakdown": {
+          "recency": 0.35,
+          "corroboration": 0.15,
+          "confidence": 0.4185,
+          "review_penalty": 0.0,
+          "total": 0.9185
+        },
+        "section": "Fundraising",
+        "company": "AetherCompute",
+        "round": "Series A",
+        "amount": "$18M",
+        "investors": [
+          "Sequoia",
+          "Benchmark"
+        ],
+        "summary": "AetherCompute closed an $18 million Series A from Sequoia Capital and Benchmark to build photonic inference chips for AI data centers. Discussion on Hacker News highlights optical interconnect latency gains."
+      },
+      {
+        "source_urls": [
+          "https://velogrid.io/blog/series-a-announcement"
+        ],
+        "outlets": [
+          "Hacker News"
+        ],
+        "cluster_id": "cl_f718a51aca2f",
+        "published_at": "2026-12-12T11:05:00Z",
+        "confidence": 0.88,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'VeloGrid' and '$20M' (20m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.7158,
+        "score_breakdown": {
+          "recency": 0.3198,
+          "corroboration": 0.0,
+          "confidence": 0.396,
+          "review_penalty": 0.0,
+          "total": 0.7158
+        },
+        "section": "Fundraising",
+        "company": "VeloGrid",
+        "round": "Series A",
+        "amount": "$20M",
+        "investors": [
+          "Accel",
+          "Lowercarbon Capital"
+        ],
+        "summary": "VeloGrid has raised a $20 million Series A led by Accel and Lowercarbon Capital to coordinate utility-scale battery dispatch across congested transmission corridors."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_2ca9ad0d97f3",
+        "published_at": "2026-12-12T08:30:00Z",
+        "confidence": 0.88,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Kestrel Robotics' and '$20M' (20m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.6936,
+        "score_breakdown": {
+          "recency": 0.2976,
+          "corroboration": 0.0,
+          "confidence": 0.396,
+          "review_penalty": 0.0,
+          "total": 0.6936
+        },
+        "section": "Fundraising",
+        "company": "Kestrel Robotics",
+        "round": "Series A",
+        "amount": "$20M",
+        "investors": [
+          "Founders Fund"
+        ],
+        "summary": "Kestrel Robotics raised a $20M Series A round led by Founders Fund to deploy autonomous inventory drones across cold-chain logistics hubs. Kestrel Robotics has secured a $20 million Series A led by Founders Fund and Lux Capital to scale autonomous aerial inventory scanning in refrigerated distribution centers."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_23117ac38002",
+        "published_at": "2026-12-11T19:00:00Z",
+        "confidence": 0.88,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'CinderBio' and '$18 million' (18m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.6006,
+        "score_breakdown": {
+          "recency": 0.2046,
+          "corroboration": 0.0,
+          "confidence": 0.396,
+          "review_penalty": 0.0,
+          "total": 0.6006
+        },
+        "section": "Fundraising",
+        "company": "CinderBio",
+        "round": "Series A",
+        "amount": "$18 million",
+        "investors": [
+          "BioVentures"
+        ],
+        "summary": "CinderBio secures $18 million in Series A capital backed by BioVentures to commercialize heat-tolerant enzymes. CinderBio announced an $18 million Series A financing round to expand its computational enzyme foundry for sustainable chemical manufacturing."
+      }
+    ],
+    "Talent / Leadership Moves": [
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_86fd6c062347",
+        "published_at": "2026-12-12T07:45:00Z",
+        "confidence": 0.88,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Elena Vance' and 'Chief Technology Officer at Meridian Payments' co-occur in +-1 sentence window."
+        ],
+        "score": 0.6875,
+        "score_breakdown": {
+          "recency": 0.2915,
+          "corroboration": 0.0,
+          "confidence": 0.396,
+          "review_penalty": 0.0,
+          "total": 0.6875
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Elena Vance",
+        "previous_role": "VP of Infrastructure at Stripe",
+        "new_role": "Chief Technology Officer at Meridian Payments",
+        "summary": "Elena Vance leaves Stripe after six years to lead engineering and ledger infrastructure at Meridian Payments. Meridian Payments has appointed Elena Vance as Chief Technology Officer to oversee its global real-time treasury platform."
+      }
+    ],
+    "Startups Hiring": [
+      {
+        "source_urls": [
+          "https://latticeops.dev/careers"
+        ],
+        "outlets": [
+          "Hacker News"
+        ],
+        "cluster_id": "cl_dbb51a7a4e64",
+        "published_at": "2026-12-12T09:30:00Z",
+        "confidence": 0.86,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 3 role(s) co-occurring with 'LatticeOps'."
+        ],
+        "score": 0.693,
+        "score_breakdown": {
+          "recency": 0.306,
+          "corroboration": 0.0,
+          "confidence": 0.387,
+          "review_penalty": 0.0,
+          "total": 0.693
+        },
+        "section": "Startups Hiring",
+        "company": "LatticeOps",
+        "stage": "Seed",
+        "notable_roles": [
+          "Founding Systems Engineer",
+          "Staff ML Engineer",
+          "Head of Product"
+        ],
+        "apply_or_source_url": "https://latticeops.dev/careers"
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/quarrydb-hiring-founding-engineers"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_15eab0f3c32a",
+        "published_at": "2026-12-12T06:40:00Z",
+        "confidence": 0.86,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 2 role(s) co-occurring with 'QuarryDB'."
+        ],
+        "score": 0.6699,
+        "score_breakdown": {
+          "recency": 0.2829,
+          "corroboration": 0.0,
+          "confidence": 0.387,
+          "review_penalty": 0.0,
+          "total": 0.6699
+        },
+        "section": "Startups Hiring",
+        "company": "QuarryDB",
+        "stage": "Seed",
+        "notable_roles": [
+          "Founding Distributed Systems Engineer",
+          "Developer Advocate"
+        ],
+        "apply_or_source_url": "https://quarrydb.io/jobs"
+      }
+    ],
+    "Company Spotlight": [
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/heliosforge-industrial-waste-heat"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_a248b7452a5d",
+        "published_at": "2026-12-12T12:00:00Z",
+        "confidence": 0.84,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified spotlight entity 'HeliosForge' in cluster source text."
+        ],
+        "score": 0.706,
+        "score_breakdown": {
+          "recency": 0.328,
+          "corroboration": 0.0,
+          "confidence": 0.378,
+          "review_penalty": 0.0,
+          "total": 0.706
+        },
+        "section": "Company Spotlight",
+        "company": "HeliosForge",
+        "what_they_do": "HeliosForge builds solid-state thermophotovoltaic modules that convert high-temperature industrial exhaust from steel mills and cement kilns directly into grid-ready electricity.",
+        "why_it_matters": "Heavy industry vents more than 20 percent of its primary thermal energy as unrecovered exhaust, and HeliosForge recovers up to 30 percent of that waste stream without steam turbines or water cooling."
+      }
+    ]
+  },
+  "stats": {
+    "run_id": "b0f4d933f699",
+    "mode": "offline",
+    "provider": "offline",
+    "model": "deterministic-v1",
+    "items_fetched": 10,
+    "duplicates_merged": 1,
+    "clusters_created": 9,
+    "irrelevant_dropped": 1,
+    "items_published": 8,
+    "items_flagged_review": 0,
+    "estimated_input_tokens": 0,
+    "estimated_output_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_seconds": 0.1723,
+    "generated_at": "2026-12-12T17:42:24.369926Z"
+  },
+  "markdown": "# SignalLedger Startup Intelligence Digest — 2026-12-12\n\n**Edition ID:** `ed_20261212_174224_b0f4d9` | **Generated:** `2026-12-12T17:42:24.369926+00:00` | **Mode:** `offline` (`offline` / `deterministic-v1`)\n\n## Run Telemetry\n\n| Metric | Value |\n| --- | --- |\n| Items Fetched | 10 |\n| Duplicates Merged | 1 |\n| Clusters Created | 9 |\n| Irrelevant Dropped | 1 |\n| Items Published | 8 |\n| Items Flagged for Review | 0 |\n| Estimated Input Tokens | 0 |\n| Estimated Output Tokens | 0 |\n| Estimated Cost (USD) | $0.000000 |\n\n## Fundraising\n\n### [VERIFIED] AetherCompute — $18M Series A\n- **Investors:** Sequoia, Benchmark\n- **Summary:** AetherCompute closed an $18 million Series A from Sequoia Capital and Benchmark to build photonic inference chips for AI data centers. Discussion on Hacker News highlights optical interconnect latency gains.\n- **Score:** `0.9185` | **Confidence:** `0.93` (recency=0.350, corroboration=0.150, penalty=0.00)\n- **Sources (Hacker News, TechCrunch Startups): [https://news.ycombinator.com/item?id=42391001](https://news.ycombinator.com/item?id=42391001) | [https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a](https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a)**\n- **Grounding Notes:** Verified 'AetherCompute' and '$18M' (18m) co-occur in +-1 sentence window.\n\n### [VERIFIED] VeloGrid — $20M Series A\n- **Investors:** Accel, Lowercarbon Capital\n- **Summary:** VeloGrid has raised a $20 million Series A led by Accel and Lowercarbon Capital to coordinate utility-scale battery dispatch across congested transmission corridors.\n- **Score:** `0.7158` | **Confidence:** `0.88` (recency=0.320, corroboration=0.000, penalty=0.00)\n- **Sources (Hacker News): [https://velogrid.io/blog/series-a-announcement](https://velogrid.io/blog/series-a-announcement)**\n- **Grounding Notes:** Verified 'VeloGrid' and '$20M' (20m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Kestrel Robotics — $20M Series A\n- **Investors:** Founders Fund\n- **Summary:** Kestrel Robotics raised a $20M Series A round led by Founders Fund to deploy autonomous inventory drones across cold-chain logistics hubs. Kestrel Robotics has secured a $20 million Series A led by Founders Fund and Lux Capital to scale autonomous aerial inventory scanning in refrigerated distribution centers.\n- **Score:** `0.6936` | **Confidence:** `0.88` (recency=0.298, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a](https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a)**\n- **Grounding Notes:** Verified 'Kestrel Robotics' and '$20M' (20m) co-occur in +-1 sentence window.\n\n### [VERIFIED] CinderBio — $18 million Series A\n- **Investors:** BioVentures\n- **Summary:** CinderBio secures $18 million in Series A capital backed by BioVentures to commercialize heat-tolerant enzymes. CinderBio announced an $18 million Series A financing round to expand its computational enzyme foundry for sustainable chemical manufacturing.\n- **Score:** `0.6006` | **Confidence:** `0.88` (recency=0.205, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a](https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a)**\n- **Grounding Notes:** Verified 'CinderBio' and '$18 million' (18m) co-occur in +-1 sentence window.\n\n## Talent / Leadership Moves\n\n### [VERIFIED] Elena Vance — Chief Technology Officer at Meridian Payments\n- **Previous Role:** VP of Infrastructure at Stripe\n- **Summary:** Elena Vance leaves Stripe after six years to lead engineering and ledger infrastructure at Meridian Payments. Meridian Payments has appointed Elena Vance as Chief Technology Officer to oversee its global real-time treasury platform.\n- **Score:** `0.6875` | **Confidence:** `0.88` (recency=0.291, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto](https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto)**\n- **Grounding Notes:** Verified 'Elena Vance' and 'Chief Technology Officer at Meridian Payments' co-occur in +-1 sentence window.\n\n## Startups Hiring\n\n### [VERIFIED] LatticeOps (Seed)\n- **Notable Roles:** Founding Systems Engineer, Staff ML Engineer, Head of Product\n- **Apply / Source:** [https://latticeops.dev/careers](https://latticeops.dev/careers)\n- **Score:** `0.6930` | **Confidence:** `0.86` (recency=0.306, corroboration=0.000, penalty=0.00)\n- **Sources (Hacker News): [https://latticeops.dev/careers](https://latticeops.dev/careers)**\n- **Grounding Notes:** Verified 3 role(s) co-occurring with 'LatticeOps'.\n\n### [VERIFIED] QuarryDB (Seed)\n- **Notable Roles:** Founding Distributed Systems Engineer, Developer Advocate\n- **Apply / Source:** [https://quarrydb.io/jobs](https://quarrydb.io/jobs)\n- **Score:** `0.6699` | **Confidence:** `0.86` (recency=0.283, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/quarrydb-hiring-founding-engineers](https://ycombinator.com/blog/quarrydb-hiring-founding-engineers)**\n- **Grounding Notes:** Verified 2 role(s) co-occurring with 'QuarryDB'.\n\n## Company Spotlight\n\n### [VERIFIED] HeliosForge\n- **What They Do:** HeliosForge builds solid-state thermophotovoltaic modules that convert high-temperature industrial exhaust from steel mills and cement kilns directly into grid-ready electricity.\n- **Why It Matters:** Heavy industry vents more than 20 percent of its primary thermal energy as unrecovered exhaust, and HeliosForge recovers up to 30 percent of that waste stream without steam turbines or water cooling.\n- **Score:** `0.7060` | **Confidence:** `0.84` (recency=0.328, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/heliosforge-industrial-waste-heat](https://ycombinator.com/blog/heliosforge-industrial-waste-heat)**\n- **Grounding Notes:** Verified spotlight entity 'HeliosForge' in cluster source text.\n"
+}

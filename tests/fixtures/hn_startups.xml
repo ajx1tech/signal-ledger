@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Hacker News Startup Search</title>
+    <link>https://hnrss.org/newest?q=Series+A+OR+seed+round+OR+startup+hiring</link>
+    <description>Hacker News startup funding and hiring discussions</description>
+
+    <item>
+      <title>Photonic chipmaker AetherCompute lands $18M Series A led by Sequoia</title>
+      <link>https://news.ycombinator.com/item?id=42391001&amp;source=hn&amp;mc_cid=991</link>
+      <pubDate>Sat, 12 Dec 2026 14:20:00 +0000</pubDate>
+      <description>AetherCompute closed an $18 million Series A from Sequoia Capital and Benchmark to build photonic inference chips for AI data centers. Discussion on Hacker News highlights optical interconnect latency gains.</description>
+    </item>
+
+    <item>
+      <title>VeloGrid raises $20M Series A for grid-scale battery orchestration</title>
+      <link>https://velogrid.io/blog/series-a-announcement/?utm_medium=hn&amp;ref=hnrss</link>
+      <pubDate>Sat, 12 Dec 2026 11:05:00 +0000</pubDate>
+      <description>VeloGrid has raised a $20 million Series A led by Accel and Lowercarbon Capital to coordinate utility-scale battery dispatch across congested transmission corridors.</description>
+    </item>
+
+    <item>
+      <title>LatticeOps (Seed) is hiring Founding Systems Engineer, Staff ML Engineer, and Head of Product</title>
+      <link>https://latticeops.dev/careers?utm_source=hn</link>
+      <pubDate>Sat, 12 Dec 2026 09:30:00 +0000</pubDate>
+      <description>LatticeOps, a Seed stage observability startup backed by Y Combinator, is hiring a Founding Systems Engineer, Staff ML Engineer, and Head of Product in San Francisco. Apply at https://latticeops.dev/careers.</description>
+    </item>
+  </channel>
+</rss>

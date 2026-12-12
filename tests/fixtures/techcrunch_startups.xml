@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TechCrunch Startups</title>
+    <link>https://techcrunch.com/category/startups/</link>
+    <description>Startup news and venture capital coverage from TechCrunch</description>
+
+    <item>
+      <title>AetherCompute raises $18 million Series A to build photonic inference chips</title>
+      <link>https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a/?utm_source=rss&amp;utm_medium=feed&amp;fbclid=IwAR01</link>
+      <pubDate>Sat, 12 Dec 2026 10:15:00 +0000</pubDate>
+      <description>San Francisco semiconductor startup AetherCompute has closed an $18 million Series A led by Sequoia Capital and Benchmark.</description>
+      <content:encoded><![CDATA[
+        <div class="ad-banner">Subscribe to TechCrunch+ for 50% off!</div>
+        <p>AetherCompute announced today that it has raised an $18 million Series A round led by Sequoia Capital, with participation from Benchmark and angel operators.</p>
+        <p>The company builds optical interconnect and photonic inference accelerators designed to slash energy consumption in frontier AI clusters by up to 4x.</p>
+        <script>console.log("tracking pixel");</script>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>Kestrel Robotics raises $20M Series A for autonomous warehouse drones</title>
+      <link>https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a/?utm_campaign=daily</link>
+      <pubDate>Sat, 12 Dec 2026 08:30:00 +0000</pubDate>
+      <description>Kestrel Robotics raised a $20M Series A round led by Founders Fund to deploy autonomous inventory drones across cold-chain logistics hubs.</description>
+      <content:encoded><![CDATA[
+        <p>Kestrel Robotics has secured a $20 million Series A led by Founders Fund and Lux Capital to scale autonomous aerial inventory scanning in refrigerated distribution centers.</p>
+        <p>Unlike ground-based AGVs, Kestrel Robotics deploys vision-guided micro-drones that fly narrow racking aisles without GPS infrastructure.</p>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>Former Stripe VP Elena Vance joins Meridian Payments as Chief Technology Officer</title>
+      <link>https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto/?ref=tc_home</link>
+      <pubDate>Sat, 12 Dec 2026 07:45:00 +0000</pubDate>
+      <description>Elena Vance leaves Stripe after six years to lead engineering and ledger infrastructure at Meridian Payments.</description>
+      <content:encoded><![CDATA[
+        <p>Meridian Payments has appointed Elena Vance as Chief Technology Officer to oversee its global real-time treasury platform.</p>
+        <p>Elena Vance previously served as VP of Infrastructure at Stripe, where she led distributed settlement systems across 40 markets. Meridian Payments founder Marcus Cho will continue as Chief Executive Officer.</p>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>CinderBio raises $18 million Series A to scale industrial enzyme discovery</title>
+      <link>https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a/?gclid=EAIaIQobChMI</link>
+      <pubDate>Fri, 11 Dec 2026 19:00:00 +0000</pubDate>
+      <description>CinderBio secures $18 million in Series A capital backed by BioVentures to commercialize heat-tolerant enzymes.</description>
+      <content:encoded><![CDATA[
+        <p>CinderBio announced an $18 million Series A financing round to expand its computational enzyme foundry for sustainable chemical manufacturing.</p>
+        <p>The startup's protein-folding models cut wet-lab validation cycles by more than 60 percent across industrial feedstocks.</p>
+        <p>Commercial pilots are already underway with three European specialty-materials producers.</p>
+        <p>Lead backer BioVentures recently closed a separate $500 million flagship life-sciences fund dedicated to early-stage bio-industrial platforms.</p>
+      ]]></content:encoded>
+    </item>
+
+    <item>
+      <title>Review: The best wireless mechanical keyboards and smart coffee mugs for 2026</title>
+      <link>https://techcrunch.com/2026/12/11/best-wireless-keyboards-smart-mugs-2026/</link>
+      <pubDate>Fri, 11 Dec 2026 15:00:00 +0000</pubDate>
+      <description>Our consumer hardware editors tested twelve desktop gadgets, ergonomic mice, and temperature-controlled mugs for home offices.</description>
+      <content:encoded><![CDATA[
+        <aside>Affiliate links may earn TechCrunch a commission.</aside>
+        <p>We spent three weeks testing wireless mechanical keyboards, Bluetooth trackballs, and smart heated coffee mugs for remote workers.</p>
+        <p>Our favorite desk gadget keeps espresso at 138 degrees Fahrenheit for four hours on a single coaster charge.</p>
+      ]]></content:encoded>
+    </item>
+  </channel>
+</rss>
