@@ -81,7 +81,7 @@ async def run_pipeline(
 
     stats = RunStats(
         run_id=run_id,
-        mode="offline" if (offline or provider_label == "offline") else "live",
+        mode="offline" if offline else "live",
         provider=provider_label,
         model=model_label,
         items_fetched=len(articles),

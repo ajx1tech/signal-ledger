@@ -14,6 +14,12 @@ from typing import Any, Optional, Union
 import httpx
 from pydantic import TypeAdapter, ValidationError
 
+from signal_ledger.config import (
+    GEMINI_FALLBACK_MODEL,
+    GEMINI_PRIMARY_MODEL,
+    GROQ_FALLBACK_MODEL,
+    GROQ_PRIMARY_MODEL,
+)
 from signal_ledger.dedup import extract_entity_anchors
 from signal_ledger.models import (
     CompanySpotlightItem,
@@ -127,7 +133,7 @@ TALENT_PATTERNS = re.compile(
 )
 
 FUNDRAISING_PATTERNS = re.compile(
-    r"\b(?:raises|raised|closes|closed|lands|secures|secured|series\s+[a-e]|seed\s+round|pre-seed|financing round)\b",
+    r"\b(?:raises?|raised|closes?|closed|lands?|secures?|secured|nabs?|nabbed|bags?|bagged|snags?|snagged|series\s+[a-e]|seed\s+round|pre-seed|financing\s+round)\b",
     re.IGNORECASE,
 )
 
@@ -146,8 +152,12 @@ def _split_sentences_simple(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
 
 
-def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
-    """Deterministic rule-based structured extractor for --offline mode and fallback."""
+def extract_offline(
+    cluster: StoryCluster,
+    *,
+    provider_name: str = "offline",
+) -> ExtractionOutcome:
+    """Deterministic rule-based structured extractor for --offline mode and live fallback."""
     full_text = f"{cluster.canonical_title}. {cluster.combined_text}".strip()
     sentences = _split_sentences_simple(full_text)
 
@@ -159,7 +169,7 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
             source_urls=list(cluster.source_urls),
             cluster_id=cluster.cluster_id,
         )
-        return ExtractionOutcome(item=item, provider="offline", model="deterministic-v1")
+        return ExtractionOutcome(item=item, provider=provider_name, model="deterministic-v1")
 
     # 2. Talent / Leadership Moves
     if TALENT_PATTERNS.search(full_text):
@@ -186,6 +196,15 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
             if m_app:
                 person = m_app.group("person").strip()
                 new_role = f"{m_app.group('role').strip()} at {m_app.group('company').strip()}"
+            else:
+                m_named = re.search(
+                    r"(?P<person>[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\s+(?:named|appointed)\s+"
+                    r"(?P<role>[^.,]+?)\s+(?:at|of)\s+(?P<company>[A-Z][A-Za-z0-9]*(?:\s+[A-Z][A-Za-z0-9]*)?)",
+                    full_text,
+                )
+                if m_named:
+                    person = m_named.group("person").strip()
+                    new_role = f"{m_named.group('role').strip()} at {m_named.group('company').strip()}"
 
         m_prev = re.search(
             r"previously\s+served\s+as\s+(?P<prev>[^.,]+(?:\s+at\s+[A-Z][A-Za-z0-9]+)?)",
@@ -204,7 +223,7 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
             source_urls=list(cluster.source_urls),
             confidence=0.88,
         )
-        return ExtractionOutcome(item=item, provider="offline", model="deterministic-v1")
+        return ExtractionOutcome(item=item, provider=provider_name, model="deterministic-v1")
 
     # 3. Startups Hiring
     if HIRING_PATTERNS.search(full_text):
@@ -237,7 +256,7 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
             source_urls=list(cluster.source_urls),
             confidence=0.86,
         )
-        return ExtractionOutcome(item=item, provider="offline", model="deterministic-v1")
+        return ExtractionOutcome(item=item, provider=provider_name, model="deterministic-v1")
 
     # 4. Fundraising
     if FUNDRAISING_PATTERNS.search(full_text):
@@ -247,16 +266,17 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
 
         # Prefer amount in title or in the same sentence as the company
         amount = "Undisclosed"
+        amt_pattern = r"\$\s*\d+(?:\.\d+)?\s*(?:billion|bn|million|mn|thousand|b|m|k)\b"
         for cand_text in [cluster.canonical_title, *sentences]:
             if company.lower() in cand_text.lower():
-                m_amt = re.search(
-                    r"\$\s*\d+(?:\.\d+)?\s*(?:billion|bn|million|mn|thousand|b|m|k)\b",
-                    cand_text,
-                    re.IGNORECASE,
-                )
+                m_amt = re.search(amt_pattern, cand_text, re.IGNORECASE)
                 if m_amt:
                     amount = m_amt.group(0).strip()
                     break
+        if amount == "Undisclosed":
+            m_title_amt = re.search(amt_pattern, cluster.canonical_title, re.IGNORECASE)
+            if m_title_amt:
+                amount = m_title_amt.group(0).strip()
 
         investors: list[str] = []
         m_inv = re.search(
@@ -294,9 +314,9 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
             source_urls=list(cluster.source_urls),
             confidence=0.88,
         )
-        return ExtractionOutcome(item=item, provider="offline", model="deterministic-v1")
+        return ExtractionOutcome(item=item, provider=provider_name, model="deterministic-v1")
 
-    # 5. Company Spotlight
+    # 5. Company Spotlight (captures rich general startup/AI/product stories with real URLs)
     company = _first_entity_in_title(cluster)
     body_sentences = _split_sentences_simple(cluster.combined_text)
     what_they_do = body_sentences[0] if body_sentences else cluster.canonical_title
@@ -309,7 +329,7 @@ def extract_offline(cluster: StoryCluster) -> ExtractionOutcome:
         source_urls=list(cluster.source_urls),
         confidence=0.84,
     )
-    return ExtractionOutcome(item=item, provider="offline", model="deterministic-v1")
+    return ExtractionOutcome(item=item, provider=provider_name, model="deterministic-v1")
 
 
 # ---------------------------------------------------------------------------
@@ -341,13 +361,13 @@ class ResilientExtractor:
             groq_api_key if groq_api_key is not None else os.getenv("GROQ_API_KEY", "")
         ).strip()
         self.gemini_primary = (
-            gemini_model or os.getenv("GEMINI_MODEL") or "gemini-4-hydrogen"
+            gemini_model or os.getenv("GEMINI_MODEL") or GEMINI_PRIMARY_MODEL
         ).strip()
-        self.gemini_fallback = "gemini-3.5-flash-lite"
+        self.gemini_fallback = GEMINI_FALLBACK_MODEL
         self.groq_primary = (
-            groq_model or os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
+            groq_model or os.getenv("GROQ_MODEL") or GROQ_PRIMARY_MODEL
         ).strip()
-        self.groq_fallback = "openai/gpt-oss-20b"
+        self.groq_fallback = GROQ_FALLBACK_MODEL
         self.llm_provider = (llm_provider or os.getenv("LLM_PROVIDER") or "auto").strip().lower()
         self.max_retries = max_retries
         self.base_delay = base_delay
@@ -453,10 +473,10 @@ class ResilientExtractor:
     async def extract_cluster(self, cluster: StoryCluster) -> ExtractionOutcome:
         """Extract structured signal from a StoryCluster using configured provider chain."""
         if self.offline or self.llm_provider == "offline":
-            return extract_offline(cluster)
+            return extract_offline(cluster, provider_name="offline")
 
         if not self.gemini_api_key and not self.groq_api_key:
-            return extract_offline(cluster)
+            return extract_offline(cluster, provider_name="deterministic")
 
         async def _run_with_client(client: httpx.AsyncClient) -> ExtractionOutcome:
             # Tier 1: Gemini
@@ -481,8 +501,8 @@ class ResilientExtractor:
                     except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError, ValidationError) as exc:
                         logger.warning("Groq model %s failed (%s); trying next fallback.", model, exc)
 
-            logger.warning("All live LLM providers exhausted; falling back to deterministic offline extractor.")
-            return extract_offline(cluster)
+            logger.warning("All live LLM providers exhausted; falling back to deterministic extractor.")
+            return extract_offline(cluster, provider_name="deterministic")
 
         if self._external_client is not None:
             return await _run_with_client(self._external_client)

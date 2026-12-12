@@ -17,12 +17,18 @@ from signal_ledger.extractor import ResilientExtractor
 from signal_ledger.grounding import ground_item, normalize_amount_expr
 from signal_ledger.ingestion import (
     FIXTURES_DIR,
+    LiveIngestionError,
     clean_html_to_text,
+    ingest_articles,
     load_offline_fixtures,
+    parse_yc_blog_html,
+    verify_edition_urls,
 )
 from signal_ledger.models import (
+    DigestEdition,
     FundraisingItem,
     RawArticle,
+    RunStats,
     StoryCluster,
     TalentMoveItem,
 )
@@ -444,5 +450,161 @@ def test_fastapi_endpoints_generate_latest_markdown_root_health(tmp_path: Path) 
         assert health_resp.status_code == 200
         assert health_resp.json()["status"] == "ok"
         assert health_resp.json()["editions_count"] >= 1
+
+        favicon_resp = client.get("/favicon.ico")
+        assert favicon_resp.status_code == 200
+        assert "image/svg+xml" in favicon_resp.headers["content-type"]
+
+        # Verify offline notice banner and both Run Live Digest / Offline Demo buttons
+        assert "Viewing deterministic offline test fixtures" in root_resp.text
+        assert "Run Live Digest" in root_resp.text
+        assert "Offline Demo" in root_resp.text
+        assert "/editions/generate?offline=false" in root_resp.text
     finally:
         app.state.db_path = None
+
+
+def test_yc_blog_urljoin_and_nav_filtering() -> None:
+    sample_html = """
+    <html><body>
+      <main>
+        <a href="/blog">All Posts</a>
+        <a href="/blog/category/engineering">Engineering Category</a>
+        <a href="/blog/tag/ai">AI Tag Posts</a>
+        <a href="/blog/author/founder">Author Profile</a>
+        <a href="#top">Jump to top</a>
+        <div>
+          <a href="/blog/beacon-health-first-engineer">
+            <p>How Beacon Health built an internal language for claims</p>
+            <p>Beacon Health explains how a two-person engineering team shipped faster.</p>
+          </a>
+          <a href="/blog/beacon-health-first-engineer">Read More</a>
+          <span>11/25/2026</span>
+        </div>
+      </main>
+    </body></html>
+    """
+    articles = parse_yc_blog_html(sample_html)
+    assert len(articles) == 1
+    assert articles[0].url == "https://www.ycombinator.com/blog/beacon-health-first-engineer"
+    assert articles[0].canonical_url == "https://ycombinator.com/blog/beacon-health-first-engineer"
+    assert articles[0].title == "How Beacon Health built an internal language for claims"
+    assert "two-person engineering team" in articles[0].clean_text
+
+
+def test_live_ingestion_never_falls_back_to_fixtures_on_partial_or_total_failure() -> None:
+    rss_payload = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel><title>TC</title>
+      <item>
+        <title>RealStartup raises $12M Series A for grid AI</title>
+        <link>https://techcrunch.com/2026/12/12/realstartup-raises-12m/</link>
+        <pubDate>Sat, 12 Dec 2026 10:00:00 +0000</pubDate>
+        <description>RealStartup closed a $12M Series A led by Index Ventures.</description>
+      </item>
+    </channel></rss>
+    """
+
+    def partial_handler(request: httpx.Request) -> httpx.Response:
+        if "techcrunch.com/category/startups" in str(request.url):
+            return httpx.Response(200, text=rss_payload)
+        return httpx.Response(502, text="Bad Gateway")
+
+    async def _run_partial():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(partial_handler)) as client:
+            return await ingest_articles(offline=False, http_client=client)
+
+    articles = asyncio.run(_run_partial())
+    assert len(articles) == 1
+    assert articles[0].url == "https://techcrunch.com/2026/12/12/realstartup-raises-12m/"
+    assert all("aethercompute" not in a.url.lower() and "velogrid" not in a.url.lower() for a in articles)
+
+    def all_fail_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(503, text="Unavailable")
+
+    async def _run_all_fail():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(all_fail_handler)) as client:
+            return await ingest_articles(offline=False, http_client=client)
+
+    try:
+        asyncio.run(_run_all_fail())
+        raise AssertionError("Expected LiveIngestionError when all sources fail")
+    except LiveIngestionError:
+        pass
+
+
+def test_root_renders_live_edition_with_partial_sections_and_url_check(tmp_path: Path) -> None:
+    now = datetime(2026, 12, 12, 16, 0, tzinfo=timezone.utc)
+    live_edition = DigestEdition(
+        edition_id="ed_live_partial",
+        title="SignalLedger Startup Intelligence Digest — 2026-12-12",
+        generated_at=now,
+        sections={
+            "Fundraising": [
+                {
+                    "section": "Fundraising",
+                    "company": "RealCo",
+                    "round": "Series A",
+                    "amount": "$15M",
+                    "investors": ["Accel"],
+                    "summary": "RealCo raised $15M.",
+                    "source_urls": ["https://techcrunch.com/2026/12/12/realco/"],
+                    "outlets": ["TechCrunch Startups"],
+                    "confidence": 0.9,
+                    "needs_review": False,
+                    "score": 0.8,
+                }
+            ],
+            "Company Spotlight": [
+                {
+                    "section": "Company Spotlight",
+                    "company": "SpotCo",
+                    "what_they_do": "Builds developer tools.",
+                    "why_it_matters": "Cuts build times.",
+                    "source_urls": ["https://www.ycombinator.com/blog/spotco"],
+                    "outlets": ["Y Combinator Blog"],
+                    "confidence": 0.85,
+                    "needs_review": False,
+                    "score": 0.7,
+                }
+            ],
+        },
+        stats=RunStats(
+            run_id="live123",
+            mode="live",
+            provider="deterministic",
+            model="deterministic-v1",
+            items_fetched=2,
+            items_published=2,
+            generated_at=now,
+        ),
+        markdown="# Live Digest\n",
+    )
+
+    db_file = tmp_path / "live_partial.db"
+    EditionStore(db_path=db_file).save_edition(live_edition)
+
+    app.state.db_path = db_file
+    try:
+        client = TestClient(app)
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert "Live Web Edition — Verified Source URLs" in resp.text
+        assert "Viewing deterministic offline test fixtures" not in resp.text
+        assert "RealCo" in resp.text
+        assert "SpotCo" in resp.text
+    finally:
+        app.state.db_path = None
+
+    def url_handler(request: httpx.Request) -> httpx.Response:
+        if "techcrunch.com" in str(request.url):
+            return httpx.Response(200)
+        return httpx.Response(404)
+
+    async def _verify():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(url_handler)) as client:
+            return await verify_edition_urls(live_edition, http_client=client)
+
+    checks = asyncio.run(_verify())
+    by_url = {c["url"]: c for c in checks}
+    assert by_url["https://techcrunch.com/2026/12/12/realco/"]["ok"] is True
+    assert by_url["https://www.ycombinator.com/blog/spotco"]["ok"] is False

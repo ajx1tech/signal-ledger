@@ -348,9 +348,18 @@ def _render_edition_body(edition: Optional[DigestEdition]) -> tuple[str, str]:
           <p class="eyebrow-tag">Standby</p>
           <h2 class="empty-title">No Edition Published Yet</h2>
           <p class="empty-copy">
-            Trigger <code>POST /editions/generate?offline=true</code> or run the digest directly from the masthead to compile the first provenance-anchored edition.
+            Trigger <code>POST /editions/generate?offline=false</code> or run a live digest directly from the masthead to compile the first provenance-anchored edition.
           </p>
-          <button type="button" class="btn-primary js-run-digest">Run Offline Digest</button>
+          <div class="empty-actions">
+            <button type="button" class="btn-primary js-run-digest" data-offline="false">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Run Live Digest</span>
+            </button>
+            <button type="button" class="btn-secondary js-run-digest" data-offline="true">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Offline Demo</span>
+            </button>
+          </div>
         </section>
         """
         return edition_pill, body_html
@@ -366,7 +375,8 @@ def _render_edition_body(edition: Optional[DigestEdition]) -> tuple[str, str]:
         f"</button>"
     )
 
-    total_items = sum(len(edition.sections.get(sec, [])) for sec in SECTION_ORDER)
+    sections_map = edition.sections or {}
+    total_items = sum(len(sections_map.get(sec) or []) for sec in SECTION_ORDER)
     tabs_html: list[str] = [
         f'<button type="button" class="sec-tab is-active" data-section-tab="all">'
         f'<span>All Stories</span><span class="tab-count" data-count-for="all">{total_items}</span>'
@@ -376,7 +386,7 @@ def _render_edition_body(edition: Optional[DigestEdition]) -> tuple[str, str]:
     sections_html: list[str] = []
     card_index = 0
     for sec in SECTION_ORDER:
-        items = edition.sections.get(sec, [])
+        items = sections_map.get(sec) or []
         tabs_html.append(
             f'<button type="button" class="sec-tab" data-section-tab="{html.escape(sec, quote=True)}">'
             f'<span>{html.escape(sec)}</span><span class="tab-count" data-count-for="{html.escape(sec, quote=True)}">{len(items)}</span>'
@@ -406,6 +416,23 @@ def _render_edition_body(edition: Optional[DigestEdition]) -> tuple[str, str]:
     review_cell_cls = "ledger-val is-review" if stats.items_flagged_review > 0 else "ledger-val"
     mode_label = f"{stats.mode} · {stats.provider}"
 
+    if stats.mode == "offline":
+        mode_notice_html = """
+    <div class="mode-banner is-offline" role="status">
+      <span class="mode-dot" aria-hidden="true"></span>
+      <span>Viewing deterministic offline test fixtures (synthetic companies &amp; URLs for zero-key evaluation). Click 'Run Live Digest' to ingest real current news.</span>
+    </div>
+        """
+    else:
+        mode_notice_html = """
+    <div class="mode-status-row" role="status">
+      <span class="mode-pill is-live">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span>Live Web Edition — Verified Source URLs</span>
+      </span>
+    </div>
+        """
+
     body_html = f"""
     <section class="telemetry-ledger" aria-label="Edition telemetry ledger">
       <div class="ledger-cell ledger-cell-id">
@@ -433,6 +460,8 @@ def _render_edition_body(edition: Optional[DigestEdition]) -> tuple[str, str]:
         <span class="{review_cell_cls}">{stats.items_flagged_review}</span>
       </div>
     </section>
+
+    {mode_notice_html}
 
     <div class="filter-bar" id="filter-bar">
       <div class="filter-tabs" role="tablist" aria-label="Digest sections">
@@ -486,6 +515,7 @@ def render_reader_html(edition: Optional[DigestEdition]) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SignalLedger — Startup Intelligence Terminal</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -846,6 +876,68 @@ def render_reader_html(edition: Optional[DigestEdition]) -> str:
 
     .ledger-val.is-review {{
       color: var(--accent-review);
+    }}
+
+    /* Mode Status Banner & Pill */
+    .mode-banner {{
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      background: rgba(217, 119, 6, 0.08);
+      color: #FBBF24;
+    }}
+
+    [data-theme="light"] .mode-banner {{
+      border-color: rgba(180, 83, 9, 0.3);
+      background: rgba(217, 119, 6, 0.08);
+      color: #92400E;
+    }}
+
+    .mode-status-row {{
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }}
+
+    .mode-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.09);
+      color: #4ADE80;
+    }}
+
+    [data-theme="light"] .mode-pill {{
+      border-color: rgba(21, 128, 61, 0.3);
+      background: rgba(21, 128, 61, 0.08);
+      color: #15803D;
+    }}
+
+    .mode-dot {{
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: currentColor;
+    }}
+
+    .empty-actions {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
     }}
 
     /* Sticky Filter Bar */
@@ -1547,9 +1639,13 @@ def render_reader_html(edition: Optional[DigestEdition]) -> str:
         <button type="button" class="btn-hairline" id="theme-toggle-btn" title="Toggle theme (T)">
           <span id="theme-toggle-label">Light</span>
         </button>
-        <button type="button" class="btn-primary js-run-digest" id="run-digest-btn">
+        <button type="button" class="btn-hairline js-run-digest" id="run-offline-btn" data-offline="true" title="Run deterministic offline fixtures">
           <span class="spinner" aria-hidden="true"></span>
-          <span class="btn-label">Run Digest</span>
+          <span class="btn-label">Offline Demo</span>
+        </button>
+        <button type="button" class="btn-primary js-run-digest" id="run-digest-btn" data-offline="false" title="Ingest real current startup &amp; venture news">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Run Live Digest</span>
         </button>
         <nav class="utility-links" aria-label="API and export endpoints">
           <a class="utility-link" href="/docs">API Docs</a>
@@ -1643,14 +1739,20 @@ def render_reader_html(edition: Optional[DigestEdition]) -> str:
       var runButtons = document.querySelectorAll(".js-run-digest");
       runButtons.forEach(function (btn) {{
         btn.addEventListener("click", function () {{
+          var isOffline = btn.getAttribute("data-offline") === "true";
           runButtons.forEach(function (b) {{
             b.disabled = true;
-            b.classList.add("is-loading");
           }});
-          showToast("Running offline digest pipeline...");
-          fetch("/editions/generate?offline=true", {{ method: "POST" }})
+          btn.classList.add("is-loading");
+          showToast(isOffline ? "Running offline demo pipeline..." : "Running live web digest pipeline...");
+          var endpoint = isOffline ? "/editions/generate?offline=true" : "/editions/generate?offline=false";
+          fetch(endpoint, {{ method: "POST" }})
             .then(function (res) {{
-              if (!res.ok) throw new Error("HTTP " + res.status);
+              if (!res.ok) {{
+                return res.json().catch(function () {{ return {{}}; }}).then(function (errBody) {{
+                  throw new Error((errBody && errBody.detail) || ("HTTP " + res.status));
+                }});
+              }}
               return res.json();
             }})
             .then(function (data) {{

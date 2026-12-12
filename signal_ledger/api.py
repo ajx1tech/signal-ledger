@@ -7,8 +7,10 @@ from typing import Any
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
+from signal_ledger.config import GEMINI_PRIMARY_MODEL, GROQ_PRIMARY_MODEL
+from signal_ledger.ingestion import LiveIngestionError
 from signal_ledger.pipeline import run_pipeline
 from signal_ledger.storage import EditionStore, resolve_db_path
 from signal_ledger.ui import render_reader_html
@@ -37,11 +39,11 @@ def _active_mode_info() -> dict[str, Any]:
         mode = "offline"
     elif (pref in ("auto", "gemini") and has_gemini) or not has_groq:
         active_provider = "gemini"
-        active_model = os.getenv("GEMINI_MODEL") or "gemini-4-hydrogen"
+        active_model = os.getenv("GEMINI_MODEL") or GEMINI_PRIMARY_MODEL
         mode = "live"
     else:
         active_provider = "groq"
-        active_model = os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"
+        active_model = os.getenv("GROQ_MODEL") or GROQ_PRIMARY_MODEL
         mode = "live"
     return {
         "mode": mode,
@@ -50,6 +52,20 @@ def _active_mode_info() -> dict[str, Any]:
         "gemini_configured": has_gemini,
         "groq_configured": has_groq,
     }
+
+
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    '<rect width="32" height="32" rx="6" fill="#0B0B0C"/>'
+    '<path d="M8 22V10h3.2l4.8 7.4L20.8 10H24v12h-2.8v-7.1l-4.2 6.4h-2l-4.2-6.4V22H8z" fill="#22C55E"/>'
+    "</svg>"
+)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    """Serve an inline SVG favicon to avoid browser 404 noise in server logs."""
+    return Response(content=FAVICON_SVG, media_type="image/svg+xml")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -66,7 +82,10 @@ async def generate_edition(
 ) -> dict[str, Any]:
     """Run the full SignalLedger pipeline, persist to SQLite, and return JSON + markdown + stats."""
     custom_db = getattr(app.state, "db_path", None) or os.getenv("SIGNAL_LEDGER_DB_PATH")
-    edition = await run_pipeline(offline=offline, db_path=custom_db, persist=True)
+    try:
+        edition = await run_pipeline(offline=offline, db_path=custom_db, persist=True)
+    except LiveIngestionError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
     edition_dict = edition.model_dump(mode="json")
     return {
         "edition": edition_dict,

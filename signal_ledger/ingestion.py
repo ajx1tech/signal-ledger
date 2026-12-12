@@ -2,26 +2,38 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import logging
 import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
+from urllib.parse import urljoin, urlparse
 
 import feedparser
 import httpx
 from bs4 import BeautifulSoup
 
+from signal_ledger.config import (
+    BROWSER_USER_AGENT,
+    HN_STARTUP_FEED_URL,
+    LIVE_REQUEST_TIMEOUT_SECONDS,
+    LIVE_SOURCES,
+    TECHCRUNCH_STARTUPS_FEED_URL,
+    TECHCRUNCH_VENTURE_FEED_URL,
+    YC_BASE_URL,
+    YC_BLOG_URL,
+)
 from signal_ledger.dedup import canonicalize_url
-from signal_ledger.models import RawArticle
+from signal_ledger.models import DigestEdition, RawArticle
 
 logger = logging.getLogger(__name__)
 
-TECHCRUNCH_FEED_URL = "https://techcrunch.com/category/startups/feed/"
-HN_FEED_URL = "https://hnrss.org/newest?q=Series+A+OR+seed+round+OR+startup+hiring"
-YC_BLOG_URL = "https://www.ycombinator.com/blog"
+# Backwards-compatible aliases
+TECHCRUNCH_FEED_URL = TECHCRUNCH_STARTUPS_FEED_URL
+HN_FEED_URL = HN_STARTUP_FEED_URL
 
 FIXTURES_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 
@@ -30,6 +42,20 @@ AD_CLASS_PATTERNS = re.compile(
     r"(?:ad[-_]?banner|ad[-_]?container|advertisement|sponsored|promo[-_]?sidebar|cookie[-_]?banner)",
     re.IGNORECASE,
 )
+
+YC_EXCLUDED_PATH_PREFIXES = (
+    "/blog/category/",
+    "/blog/tag/",
+    "/blog/author/",
+    "/blog/jobs",
+    "/blog/startup-school",
+    "/blog/page/",
+    "/blog/content/",
+)
+
+
+class LiveIngestionError(RuntimeError):
+    """Raised when live ingestion fails across all configured web sources."""
 
 
 def clean_html_to_text(html: str) -> str:
@@ -55,21 +81,55 @@ def clean_html_to_text(html: str) -> str:
 def _parse_datetime(raw_value: Optional[str]) -> datetime:
     if not raw_value:
         return datetime.now(timezone.utc)
+    cleaned = raw_value.strip()
     try:
-        dt = datetime.fromisoformat(raw_value.replace("Z", "+00:00"))
+        dt = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except ValueError:
         pass
     try:
-        dt = parsedate_to_datetime(raw_value)
+        dt = parsedate_to_datetime(cleaned)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except (TypeError, ValueError):
-        return datetime.now(timezone.utc)
+        pass
+    # Handle MM/DD/YYYY dates used on YC Blog cards
+    m_us = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", cleaned)
+    if m_us:
+        try:
+            month, day, year = int(m_us.group(1)), int(m_us.group(2)), int(m_us.group(3))
+            return datetime(year, month, day, tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    return datetime.now(timezone.utc)
 
 
 def _article_id(canonical_url: str, title: str) -> str:
     seed = canonical_url or title
     return f"art_{hashlib.sha256(seed.encode('utf-8')).hexdigest()[:12]}"
+
+
+def _is_valid_yc_blog_url(raw_href: str) -> tuple[bool, str]:
+    """Resolve a YC blog href with urljoin and filter out nav/category/fragment links."""
+    stripped = (raw_href or "").strip()
+    if not stripped or stripped.startswith(("#", "mailto:", "javascript:")):
+        return False, ""
+
+    resolved = urljoin(YC_BASE_URL, stripped)
+    parsed = urlparse(resolved)
+    if parsed.scheme not in ("http", "https"):
+        return False, ""
+    if not parsed.netloc.lower().endswith("ycombinator.com"):
+        return False, ""
+
+    path = re.sub(r"/{2,}", "/", parsed.path or "/").rstrip("/")
+    if not path.startswith("/blog/"):
+        return False, ""
+
+    for prefix in YC_EXCLUDED_PATH_PREFIXES:
+        if path == prefix.rstrip("/") or path.startswith(prefix):
+            return False, ""
+
+    return True, resolved
 
 
 def parse_rss_feed(xml_text: str, outlet: str) -> list[RawArticle]:
@@ -116,50 +176,86 @@ def parse_yc_blog_html(html: str, base_url: str = YC_BLOG_URL) -> list[RawArticl
     """Parse Y Combinator blog HTML into normalized RawArticle objects."""
     soup = BeautifulSoup(html, "html.parser")
     articles: list[RawArticle] = []
+    seen_canonical: set[str] = set()
 
     post_nodes = soup.select("article.post-card, article")
     if post_nodes:
         for node in post_nodes:
             heading = node.find(["h1", "h2", "h3"])
-            link_tag = heading.find("a") if heading else node.find("a", href=True)
+            link_tag = heading.find("a", href=True) if heading else node.find("a", href=True)
             title = clean_html_to_text(heading.get_text(" ", strip=True)) if heading else ""
-            href = (link_tag.get("href") if link_tag else "") or base_url
-            if href.startswith("/"):
-                href = f"https://www.ycombinator.com{href}"
+            raw_href = str(link_tag.get("href", "")) if link_tag else ""
+            valid, href = _is_valid_yc_blog_url(raw_href)
+            if not valid:
+                href = urljoin(YC_BASE_URL, raw_href) if raw_href else base_url
             canonical = canonicalize_url(href)
+            if not title or canonical in seen_canonical:
+                continue
+            seen_canonical.add(canonical)
             raw_html = str(node)
             clean_text = clean_html_to_text(raw_html)
-            # Remove duplicate title prefix if present
-            if title and clean_text.startswith(title):
+            if clean_text.startswith(title):
                 clean_text = clean_text[len(title) :].strip(" :-")
             published_at = _parse_datetime(node.get("data-published"))
-            if title:
-                articles.append(
-                    RawArticle(
-                        id=_article_id(canonical, title),
-                        title=title,
-                        url=href,
-                        canonical_url=canonical,
-                        outlet="Y Combinator Blog",
-                        published_at=published_at,
-                        raw_html=raw_html,
-                        clean_text=clean_text or title,
-                        source_type="html",
-                    )
+            articles.append(
+                RawArticle(
+                    id=_article_id(canonical, title),
+                    title=title,
+                    url=href,
+                    canonical_url=canonical,
+                    outlet="Y Combinator Blog",
+                    published_at=published_at,
+                    raw_html=raw_html,
+                    clean_text=clean_text or title,
+                    source_type="html",
                 )
+            )
         if articles:
             return articles
 
-    # Fallback for generic YC blog markup
+    # Modern YC Blog markup: anchor cards linking to /blog/<slug>
     for link in soup.select("main a[href*='/blog/'], a[href*='/blog/']"):
-        title = clean_html_to_text(link.get_text(" ", strip=True))
-        href = str(link.get("href", ""))
-        if not title or len(title) < 12:
+        raw_href = str(link.get("href", ""))
+        valid, href = _is_valid_yc_blog_url(raw_href)
+        if not valid:
             continue
-        if href.startswith("/"):
-            href = f"https://www.ycombinator.com{href}"
+
+        p_tags = link.find_all("p")
+        if len(p_tags) >= 2:
+            title = clean_html_to_text(p_tags[0].get_text(" ", strip=True))
+            excerpt = " ".join(
+                clean_html_to_text(p.get_text(" ", strip=True)) for p in p_tags[1:]
+            ).strip()
+        else:
+            title = clean_html_to_text(link.get_text(" ", strip=True))
+            excerpt = ""
+
+        if not title or len(title) < 12 or title.lower() in {"read more", "all posts", "yc blog"}:
+            continue
+
         canonical = canonicalize_url(href)
-        parent_text = clean_html_to_text(str(link.parent)) if link.parent else title
+        if not canonical or canonical in seen_canonical:
+            continue
+        seen_canonical.add(canonical)
+
+        # Look for date in nearby card container
+        card_node = link.parent
+        for _ in range(3):
+            if card_node and card_node.parent and len(card_node.get_text(" ", strip=True)) < len(title) + 40:
+                card_node = card_node.parent
+            else:
+                break
+
+        card_text = clean_html_to_text(str(card_node)) if card_node else ""
+        published_at = _parse_datetime(card_text)
+
+        clean_text = excerpt
+        if not clean_text:
+            clean_text = card_text
+            if clean_text.startswith(title):
+                clean_text = clean_text[len(title) :].strip(" :-")
+        clean_text = clean_text or title
+
         articles.append(
             RawArticle(
                 id=_article_id(canonical, title),
@@ -167,9 +263,9 @@ def parse_yc_blog_html(html: str, base_url: str = YC_BLOG_URL) -> list[RawArticl
                 url=href,
                 canonical_url=canonical,
                 outlet="Y Combinator Blog",
-                published_at=datetime.now(timezone.utc),
-                raw_html=str(link.parent or link),
-                clean_text=parent_text or title,
+                published_at=published_at,
+                raw_html=str(card_node or link),
+                clean_text=clean_text,
                 source_type="html",
             )
         )
@@ -177,7 +273,7 @@ def parse_yc_blog_html(html: str, base_url: str = YC_BLOG_URL) -> list[RawArticl
 
 
 def load_offline_fixtures(fixtures_dir: Path = FIXTURES_DIR) -> list[RawArticle]:
-    """Load deterministic offline RSS and HTML fixtures."""
+    """Load deterministic offline RSS and HTML fixtures (strictly for offline=True and tests)."""
     tc_xml = (fixtures_dir / "techcrunch_startups.xml").read_text(encoding="utf-8")
     hn_xml = (fixtures_dir / "hn_startups.xml").read_text(encoding="utf-8")
     yc_html = (fixtures_dir / "yc_blog.html").read_text(encoding="utf-8")
@@ -189,37 +285,121 @@ def load_offline_fixtures(fixtures_dir: Path = FIXTURES_DIR) -> list[RawArticle]
     return articles
 
 
-async def fetch_live_sources(timeout_seconds: float = 12.0) -> list[RawArticle]:
-    """Fetch articles concurrently from TechCrunch RSS, HN RSS, and YC Blog HTML."""
-    headers = {"User-Agent": "SignalLedger/1.0 (+https://github.com/signalledger)"}
-    articles: list[RawArticle] = []
-
-    async with httpx.AsyncClient(timeout=timeout_seconds, headers=headers, follow_redirects=True) as client:
-        sources = [
-            ("rss", "TechCrunch Startups", TECHCRUNCH_FEED_URL),
-            ("rss", "Hacker News", HN_FEED_URL),
-            ("html", "Y Combinator Blog", YC_BLOG_URL),
-        ]
-        for kind, outlet, url in sources:
-            try:
-                resp = await client.get(url)
-                resp.raise_for_status()
-                if kind == "rss":
-                    articles.extend(parse_rss_feed(resp.text, outlet=outlet))
-                else:
-                    articles.extend(parse_yc_blog_html(resp.text, base_url=url))
-            except Exception as exc:  # pragma: no cover - network resilience
-                logger.warning("Failed fetching %s (%s): %s", outlet, url, exc)
-
-    return articles
+async def _fetch_single_source(
+    client: httpx.AsyncClient,
+    kind: str,
+    outlet: str,
+    url: str,
+) -> tuple[bool, list[RawArticle], Optional[str]]:
+    try:
+        resp = await client.get(url)
+        resp.raise_for_status()
+        if kind == "rss":
+            parsed = parse_rss_feed(resp.text, outlet=outlet)
+        else:
+            parsed = parse_yc_blog_html(resp.text, base_url=url)
+        logger.info("Fetched %d articles from %s (%s)", len(parsed), outlet, url)
+        return True, parsed, None
+    except Exception as exc:  # pragma: no cover - network resilience
+        msg = f"{outlet} ({url}): {exc}"
+        logger.warning("Failed fetching %s", msg)
+        return False, [], msg
 
 
-async def ingest_articles(*, offline: bool = False, fixtures_dir: Path = FIXTURES_DIR) -> list[RawArticle]:
-    """Ingest articles from offline fixtures or live sources with clean fallback."""
+async def fetch_live_sources(
+    timeout_seconds: float = LIVE_REQUEST_TIMEOUT_SECONDS,
+    http_client: Optional[httpx.AsyncClient] = None,
+) -> list[RawArticle]:
+    """Fetch articles concurrently from TechCrunch Startups, TechCrunch Venture, HN RSS, and YC Blog."""
+    headers = {
+        "User-Agent": BROWSER_USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+
+    async def _run(client: httpx.AsyncClient) -> list[RawArticle]:
+        results = await asyncio.gather(
+            *[
+                _fetch_single_source(client, kind, outlet, url)
+                for kind, outlet, url in LIVE_SOURCES
+            ]
+        )
+        articles: list[RawArticle] = []
+        errors: list[str] = []
+        succeeded = 0
+        for ok, parsed, err in results:
+            if ok:
+                succeeded += 1
+                articles.extend(parsed)
+            elif err:
+                errors.append(err)
+
+        if succeeded == 0 or not articles:
+            detail = "; ".join(errors) if errors else "no articles parsed from live feeds"
+            raise LiveIngestionError(f"Live ingestion failed across all sources: {detail}")
+
+        return articles
+
+    if http_client is not None:
+        return await _run(http_client)
+
+    async with httpx.AsyncClient(
+        timeout=timeout_seconds,
+        headers=headers,
+        follow_redirects=True,
+    ) as client:
+        return await _run(client)
+
+
+async def ingest_articles(
+    *,
+    offline: bool = False,
+    fixtures_dir: Path = FIXTURES_DIR,
+    http_client: Optional[httpx.AsyncClient] = None,
+) -> list[RawArticle]:
+    """Ingest articles strictly from offline fixtures when offline=True, or real live sources when offline=False."""
     if offline:
         return load_offline_fixtures(fixtures_dir)
-    live = await fetch_live_sources()
-    if not live:
-        logger.warning("Live ingestion returned 0 articles; falling back to offline fixtures.")
-        return load_offline_fixtures(fixtures_dir)
-    return live
+    return await fetch_live_sources(http_client=http_client)
+
+
+async def _probe_url(client: httpx.AsyncClient, url: str) -> dict[str, Any]:
+    try:
+        resp = await client.head(url)
+        if resp.status_code in (403, 405, 501):
+            resp = await client.get(url)
+        ok = resp.status_code in (200, 301, 302, 303, 307, 308)
+        return {"url": url, "status_code": resp.status_code, "ok": ok, "error": None}
+    except Exception as exc:  # pragma: no cover - network resilience
+        return {"url": url, "status_code": None, "ok": False, "error": str(exc)}
+
+
+async def verify_edition_urls(
+    edition: DigestEdition,
+    *,
+    timeout_seconds: float = 10.0,
+    http_client: Optional[httpx.AsyncClient] = None,
+) -> list[dict[str, Any]]:
+    """Concurrently verify HTTP reachability (200/301/302) for all unique source_urls in an edition."""
+    urls: list[str] = []
+    seen: set[str] = set()
+    for items in (edition.sections or {}).values():
+        for item in items or []:
+            for u in item.get("source_urls") or []:
+                if u and u not in seen:
+                    seen.add(u)
+                    urls.append(u)
+
+    if not urls:
+        return []
+
+    headers = {"User-Agent": BROWSER_USER_AGENT}
+    if http_client is not None:
+        return list(await asyncio.gather(*[_probe_url(http_client, u) for u in urls]))
+
+    async with httpx.AsyncClient(
+        timeout=timeout_seconds,
+        headers=headers,
+        follow_redirects=False,
+    ) as client:
+        return list(await asyncio.gather(*[_probe_url(client, u) for u in urls]))

@@ -1,279 +1,909 @@
 {
-  "edition_id": "ed_20261212_174224_b0f4d9",
+  "edition_id": "ed_20261212_193704_124a2f",
   "title": "SignalLedger Startup Intelligence Digest — 2026-12-12",
-  "generated_at": "2026-12-12T17:42:24.369926Z",
+  "generated_at": "2026-12-12T19:37:04.845505Z",
   "sections": {
     "Fundraising": [
       {
         "source_urls": [
-          "https://news.ycombinator.com/item?id=42391001",
-          "https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a"
-        ],
-        "outlets": [
-          "Hacker News",
-          "TechCrunch Startups"
-        ],
-        "cluster_id": "cl_8c5e8db0fdeb",
-        "published_at": "2026-12-12T14:20:00Z",
-        "confidence": 0.93,
-        "needs_review": false,
-        "grounding_notes": [
-          "Verified 'AetherCompute' and '$18M' (18m) co-occur in +-1 sentence window."
-        ],
-        "score": 0.9185,
-        "score_breakdown": {
-          "recency": 0.35,
-          "corroboration": 0.15,
-          "confidence": 0.4185,
-          "review_penalty": 0.0,
-          "total": 0.9185
-        },
-        "section": "Fundraising",
-        "company": "AetherCompute",
-        "round": "Series A",
-        "amount": "$18M",
-        "investors": [
-          "Sequoia",
-          "Benchmark"
-        ],
-        "summary": "AetherCompute closed an $18 million Series A from Sequoia Capital and Benchmark to build photonic inference chips for AI data centers. Discussion on Hacker News highlights optical interconnect latency gains."
-      },
-      {
-        "source_urls": [
-          "https://velogrid.io/blog/series-a-announcement"
-        ],
-        "outlets": [
-          "Hacker News"
-        ],
-        "cluster_id": "cl_f718a51aca2f",
-        "published_at": "2026-12-12T11:05:00Z",
-        "confidence": 0.88,
-        "needs_review": false,
-        "grounding_notes": [
-          "Verified 'VeloGrid' and '$20M' (20m) co-occur in +-1 sentence window."
-        ],
-        "score": 0.7158,
-        "score_breakdown": {
-          "recency": 0.3198,
-          "corroboration": 0.0,
-          "confidence": 0.396,
-          "review_penalty": 0.0,
-          "total": 0.7158
-        },
-        "section": "Fundraising",
-        "company": "VeloGrid",
-        "round": "Series A",
-        "amount": "$20M",
-        "investors": [
-          "Accel",
-          "Lowercarbon Capital"
-        ],
-        "summary": "VeloGrid has raised a $20 million Series A led by Accel and Lowercarbon Capital to coordinate utility-scale battery dispatch across congested transmission corridors."
-      },
-      {
-        "source_urls": [
-          "https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a"
+          "https://techcrunch.com/2026/12/10/ex-special-forces-founders-raise-24-5m-to-bring-military-tactics-to-disasters"
         ],
         "outlets": [
           "TechCrunch Startups"
         ],
-        "cluster_id": "cl_2ca9ad0d97f3",
-        "published_at": "2026-12-12T08:30:00Z",
-        "confidence": 0.88,
+        "cluster_id": "cl_b50c5b5deb39",
+        "published_at": "2026-12-11T06:13:00Z",
+        "confidence": 0.85,
         "needs_review": false,
         "grounding_notes": [
-          "Verified 'Kestrel Robotics' and '$20M' (20m) co-occur in +-1 sentence window."
+          "Verified 'Prime Minute' and '$24.5M' (24.5m) co-occur in +-1 sentence window."
         ],
-        "score": 0.6936,
+        "score": 0.5065,
         "score_breakdown": {
-          "recency": 0.2976,
+          "recency": 0.124,
           "corroboration": 0.0,
-          "confidence": 0.396,
+          "confidence": 0.3825,
           "review_penalty": 0.0,
-          "total": 0.6936
+          "total": 0.5065
         },
         "section": "Fundraising",
-        "company": "Kestrel Robotics",
-        "round": "Series A",
-        "amount": "$20M",
-        "investors": [
-          "Founders Fund"
-        ],
-        "summary": "Kestrel Robotics raised a $20M Series A round led by Founders Fund to deploy autonomous inventory drones across cold-chain logistics hubs. Kestrel Robotics has secured a $20 million Series A led by Founders Fund and Lux Capital to scale autonomous aerial inventory scanning in refrigerated distribution centers."
+        "company": "Prime Minute",
+        "round": "Unknown",
+        "amount": "$24.5M",
+        "investors": [],
+        "summary": "Prime Minute, a startup founded by ex-special forces and military veterans, has raised $24.5M to bring military tactics to disasters, specifically aiming to tackle wildfires by dropping self-steering canisters of water or foam from high altitudes."
       },
       {
         "source_urls": [
-          "https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a"
+          "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman"
         ],
         "outlets": [
           "TechCrunch Startups"
         ],
-        "cluster_id": "cl_23117ac38002",
-        "published_at": "2026-12-11T19:00:00Z",
-        "confidence": 0.88,
+        "cluster_id": "cl_a98c0b28ac6d",
+        "published_at": "2026-12-10T22:26:15Z",
+        "confidence": 0.85,
         "needs_review": false,
         "grounding_notes": [
-          "Verified 'CinderBio' and '$18 million' (18m) co-occur in +-1 sentence window."
+          "Verified 'Runlayer' and '$90M' (90m) co-occur in +-1 sentence window."
         ],
-        "score": 0.6006,
+        "score": 0.4824,
         "score_breakdown": {
-          "recency": 0.2046,
+          "recency": 0.0999,
           "corroboration": 0.0,
-          "confidence": 0.396,
+          "confidence": 0.3825,
           "review_penalty": 0.0,
-          "total": 0.6006
+          "total": 0.4824
         },
         "section": "Fundraising",
-        "company": "CinderBio",
-        "round": "Series A",
-        "amount": "$18 million",
+        "company": "Runlayer",
+        "round": "Preemptive",
+        "amount": "$90M",
         "investors": [
-          "BioVentures"
+          "Iconiq",
+          "Satya Nadella",
+          "Mustafa Suleyman"
         ],
-        "summary": "CinderBio secures $18 million in Series A capital backed by BioVentures to commercialize heat-tolerant enzymes. CinderBio announced an $18 million Series A financing round to expand its computational enzyme foundry for sustainable chemical manufacturing."
+        "summary": "Runlayer secured $90 million in a preemptive funding round that came together in under a week, marking the startup's third round in a year and bringing its total funding to $132 million."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_b8fd38e6998f",
+        "published_at": "2026-12-10T21:09:57Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Rogo' and '$400 million' (400m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.479,
+        "score_breakdown": {
+          "recency": 0.0965,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.479
+        },
+        "section": "Fundraising",
+        "company": "Rogo",
+        "round": "Series E",
+        "amount": "$400 million",
+        "investors": [
+          "Bessemer Venture Partners",
+          "General Catalyst"
+        ],
+        "summary": "Rogo, an AI fintech startup providing financial analysis tools for investment banks and money managers, has raised a $400 million Series E round at a $3.75 billion valuation, co-led by Bessemer Venture Partners and General Catalyst."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_ae9b4a814837",
+        "published_at": "2026-12-10T15:20:13Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Sunflower' and '$4.2 million' (4.2m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4645,
+        "score_breakdown": {
+          "recency": 0.082,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4645
+        },
+        "section": "Fundraising",
+        "company": "Sunflower",
+        "round": "Seed",
+        "amount": "$4.2 million",
+        "investors": [],
+        "summary": "Sunflower has secured $4.2 million in seed funding for its AI email app designed to personalize inboxes, reduce clutter, and assist users in responding with their own voice."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_464ff6d06684",
+        "published_at": "2026-12-09T19:11:23Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Exa' and '$500M' (500m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4294,
+        "score_breakdown": {
+          "recency": 0.0469,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4294
+        },
+        "section": "Fundraising",
+        "company": "Exa",
+        "round": "Series unknown",
+        "amount": "$500M",
+        "investors": [],
+        "summary": "AI search startup Exa has raised $500 million at a $7 billion valuation, representing a 3x bump in seven months."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_51b09aa52f2b",
+        "published_at": "2026-12-09T17:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Hercules' and '$41M' (41m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4266,
+        "score_breakdown": {
+          "recency": 0.0441,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4266
+        },
+        "section": "Fundraising",
+        "company": "Hercules",
+        "round": "Unknown",
+        "amount": "$41M",
+        "investors": [
+          "General Catalyst",
+          "a16z"
+        ],
+        "summary": "Hercules, founded by the creator of Fig, has raised $41M backed by General Catalyst and a16z to help businesses replace off-the-shelf software with AI-generated custom applications."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/karta-raises-50m-series-b-to-help-rich-foreigners-use-american-credit-cards"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_c061b1e6acb6",
+        "published_at": "2026-12-09T16:44:28Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Karta' and '$50M' (50m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4263,
+        "score_breakdown": {
+          "recency": 0.0438,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4263
+        },
+        "section": "Fundraising",
+        "company": "Karta",
+        "round": "Series B",
+        "amount": "$50M",
+        "investors": [
+          "Norwest",
+          "Galaxy Ventures",
+          "Illuminate",
+          "Canary",
+          "F-Prime",
+          "VanEck"
+        ],
+        "summary": "Karta has raised a $50 million Series B funding round led by Norwest, with participation from Galaxy Ventures, Illuminate, Canary, F-Prime, and VanEck, to help wealthy foreigners use American credit cards."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_27effc56dbe5",
+        "published_at": "2026-12-09T15:25:26Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'AgentPhone' and '$4.5M' (4.5m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4247,
+        "score_breakdown": {
+          "recency": 0.0422,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4247
+        },
+        "section": "Fundraising",
+        "company": "AgentPhone",
+        "round": "Seed",
+        "amount": "$4.5M",
+        "investors": [],
+        "summary": "The YC-backed startup has raised $4.5 million to provide AI agents with their own phone numbers, allowing them to sign themselves up and communicate across multiple messaging platforms."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_1a2a92bcd878",
+        "published_at": "2026-12-08T22:54:27Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Mecka' and '$126M' (126m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4092,
+        "score_breakdown": {
+          "recency": 0.0267,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4092
+        },
+        "section": "Fundraising",
+        "company": "Mecka",
+        "round": "Unknown",
+        "amount": "$126M",
+        "investors": [],
+        "summary": "Robotics startup Mecka raises $126M at a $1.4B valuation just two months after its previous round to sell data to AI labs for robot model design."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_b35d781ff54a",
+        "published_at": "2026-12-08T18:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Mottu' and '$125M' (125m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4058,
+        "score_breakdown": {
+          "recency": 0.0233,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4058
+        },
+        "section": "Fundraising",
+        "company": "Mottu",
+        "round": "Series Unknown",
+        "amount": "$125M",
+        "investors": [
+          "Uber"
+        ],
+        "summary": "Brazilian motorcycle rental startup Mottu has raised $125 million in a funding round led by Uber, valuing the company at $1.2 billion and making it Brazil's newest unicorn."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_7d54199e0085",
+        "published_at": "2026-12-08T14:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Bites' and '$6M' (6m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.4033,
+        "score_breakdown": {
+          "recency": 0.0208,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.4033
+        },
+        "section": "Fundraising",
+        "company": "Bites",
+        "round": "Seed",
+        "amount": "$6M",
+        "investors": [],
+        "summary": "Bites, an AI-native food-ordering startup co-founded by a Grubhub co-founder, has raised $6 million to disrupt online food ordering by connecting consumers directly with restaurants via its app and AI assistants."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst"
+        ],
+        "outlets": [
+          "TechCrunch Venture"
+        ],
+        "cluster_id": "cl_b23dde9f7335",
+        "published_at": "2026-12-01T08:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Aries Global' and '$500M' (500m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.3827,
+        "score_breakdown": {
+          "recency": 0.0002,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3827
+        },
+        "section": "Fundraising",
+        "company": "Aries Global",
+        "round": "Nondilutive",
+        "amount": "$500M",
+        "investors": [
+          "General Catalyst"
+        ],
+        "summary": "AI rollup startup Aries Global has secured $500M in nondilutive funding from General Catalyst to pursue much larger deals by acquiring and overhauling established software companies with AI."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/11/18/spend-management-platform-payhawk-announces-280m-raise-2b-valuation"
+        ],
+        "outlets": [
+          "TechCrunch Venture"
+        ],
+        "cluster_id": "cl_df673e00146f",
+        "published_at": "2026-11-18T19:29:41Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Payhawk' and '$280M' (280m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Fundraising",
+        "company": "Payhawk",
+        "round": "Series unknown",
+        "amount": "$280M",
+        "investors": [],
+        "summary": "Spend management platform Payhawk has announced a $280M raise at a $2B valuation, bringing its enterprise financial management platform and AI-driven expense tracking to new milestones."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/11/16/serena-williams-winds-down-her-vc-firm-launches-new-fund-targets-200m"
+        ],
+        "outlets": [
+          "TechCrunch Venture"
+        ],
+        "cluster_id": "cl_c189de8bd073",
+        "published_at": "2026-11-16T16:06:30Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Starfire Ventures' and '$200M' (200m) co-occur in +-1 sentence window."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Fundraising",
+        "company": "Starfire Ventures",
+        "round": "new fund",
+        "amount": "$200M",
+        "investors": [],
+        "summary": "Serena Williams and longtime business partner Beth Ferreira announced the launch of an early-stage firm called Starfire Ventures, targeting $200 million for its new fund while winding down their previous VC firm."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_64ecd3903893",
+        "published_at": "2026-12-08T16:41:00Z",
+        "confidence": 0.5,
+        "needs_review": true,
+        "grounding_notes": [
+          "Amount '$35M' (35m) could not be verified as 'Formal's raise within a +-1 sentence window (possible investor fund or cross-entity misattribution)."
+        ],
+        "score": 0.0,
+        "score_breakdown": {
+          "recency": 0.0225,
+          "corroboration": 0.0,
+          "confidence": 0.225,
+          "review_penalty": -0.25,
+          "total": 0.0
+        },
+        "section": "Fundraising",
+        "company": "Formal",
+        "round": "Series A",
+        "amount": "$35M",
+        "investors": [
+          "a16z",
+          "Thrive"
+        ],
+        "summary": "Formal, founded by Mokhtar Bacha, has raised $35M from a16z and Thrive to solve AI's fundamental cybersecurity problem by clamping down on what AI agents are allowed to do at the network layer."
       }
     ],
     "Talent / Leadership Moves": [
       {
         "source_urls": [
-          "https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto"
+          "https://ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_cb97c3e69bb2",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'David Mount' and 'employee #2 at 10x Science' co-occur in +-1 sentence window."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "David Mount",
+        "previous_role": "veteran engineer",
+        "new_role": "employee #2 at 10x Science",
+        "summary": "David Mount, a veteran engineer, rejoined YC W26 startup 10x Science as its second employee, marking his second tenure at the company."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-yair-alon-went-from-building-portrait-mode-at-google-to-founding-researcher-at-poetiq"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_764703725cab",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Yair Alon' and 'Founding Researcher at Poetiq' co-occur in +-1 sentence window."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Yair Alon",
+        "previous_role": "Google Research and DeepMind",
+        "new_role": "Founding Researcher at Poetiq",
+        "summary": "Yair Alon, known for his work on Portrait Mode at Google and 10 years at Google Research and DeepMind, has joined Poetiq as a founding researcher to build self-improving AI."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-varsha-parthasarathy-became-engineer-1-at-flex-four-months-postpartum-chasing-a-problem-shed-lived"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_d235a0bd73a4",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified 'Varsha Parthasarathy' and 'Engineer #1 at Flex' co-occur in +-1 sentence window."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Varsha Parthasarathy",
+        "previous_role": "Engineer at Lyft's self-driving division",
+        "new_role": "Engineer #1 at Flex",
+        "summary": "Varsha Parthasarathy joined Flex as its first engineer after experiencing the problem of fixing HSA/FSA payments firsthand, transitioning from Lyft's self-driving division."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-harsh-vardhan-goenka-became-founding-engineer-1-at-kalpa-labs"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_d6a831fc5b30",
+        "published_at": "2026-12-12T19:33:41.053543Z",
+        "confidence": 0.55,
+        "needs_review": true,
+        "grounding_notes": [
+          "Verified 'Harsh Vardhan Goenka' and 'Founding Engineer #1' co-occur in +-1 sentence window.",
+          "Previous role 'Competitive programmer / ICPC World Finals participant' not verified in +-1 sentence window for 'Harsh Vardhan Goenka'."
+        ],
+        "score": 0.3475,
+        "score_breakdown": {
+          "recency": 0.35,
+          "corroboration": 0.0,
+          "confidence": 0.2475,
+          "review_penalty": -0.25,
+          "total": 0.3475
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Harsh Vardhan Goenka",
+        "previous_role": "Competitive programmer / ICPC World Finals participant",
+        "new_role": "Founding Engineer #1",
+        "summary": "Harsh Vardhan Goenka joined Y Combinator-backed startup Kalpa Labs as founding engineer #1, focusing on building generalist audio models."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-steven-basart-forced-his-way-into-beacon-health-and-became-its-first-engineer"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_7f4c6175e4c2",
+        "published_at": "2026-12-12T19:33:41.050140Z",
+        "confidence": 0.55,
+        "needs_review": true,
+        "grounding_notes": [
+          "Verified 'Steven Basart' and 'First Engineer at Beacon Health' co-occur in +-1 sentence window.",
+          "Previous role 'Dropout of a YC batch' not verified in +-1 sentence window for 'Steven Basart'."
+        ],
+        "score": 0.3475,
+        "score_breakdown": {
+          "recency": 0.35,
+          "corroboration": 0.0,
+          "confidence": 0.2475,
+          "review_penalty": -0.25,
+          "total": 0.3475
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Steven Basart",
+        "previous_role": "Dropout of a YC batch",
+        "new_role": "First Engineer at Beacon Health",
+        "summary": "Steven Basart joined Beacon Health as its first engineer after dropping out of a YC batch, building an internal programming language and doing whatever it takes for the healthcare startup."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-daniel-zeltser-cold-emailed-his-way-to-employee-2-at-beacon-health"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_e51fd8217463",
+        "published_at": "2026-12-12T19:33:41.051882Z",
+        "confidence": 0.5,
+        "needs_review": true,
+        "grounding_notes": [
+          "Role 'First engineer hire (employee #2) at Beacon Health' does not cleanly co-occur with 'Daniel Zeltser' in +-1 sentence window (possible role misattribution)."
+        ],
+        "score": 0.325,
+        "score_breakdown": {
+          "recency": 0.35,
+          "corroboration": 0.0,
+          "confidence": 0.225,
+          "review_penalty": -0.25,
+          "total": 0.325
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Daniel Zeltser",
+        "previous_role": "Duke",
+        "new_role": "First engineer hire (employee #2) at Beacon Health",
+        "summary": "Daniel Zeltser left Duke to join Beacon Health as employee #2 and its first engineer hire, where he builds AI agents to prevent patient care from falling through the cracks."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-dylan-anderson-became-founding-engineer-at-adam"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_078434b6e0b8",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.55,
+        "needs_review": true,
+        "grounding_notes": [
+          "Verified 'Dylan Anderson' and 'Founding Engineer' co-occur in +-1 sentence window.",
+          "Previous role 'Software Engineer (based in Minnesota)' not verified in +-1 sentence window for 'Dylan Anderson'."
+        ],
+        "score": 0.0,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.2475,
+          "review_penalty": -0.25,
+          "total": 0.0
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Dylan Anderson",
+        "previous_role": "Software Engineer (based in Minnesota)",
+        "new_role": "Founding Engineer",
+        "summary": "Dylan Anderson moved from Minnesota to San Francisco to join Adam (W25) as their first engineer, building AI agents for CAD software."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-andrew-hunzekerhesed-became-employee-1-at-10x-science"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_7bde0d18e71b",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.5,
+        "needs_review": true,
+        "grounding_notes": [
+          "Role 'Employee #1 / Founding Engineer at 10x Science' does not cleanly co-occur with 'Andrew HunzekerHesed' in +-1 sentence window (possible role misattribution)."
+        ],
+        "score": 0.0,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.225,
+          "review_penalty": -0.25,
+          "total": 0.0
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Andrew HunzekerHesed",
+        "previous_role": "Principal Engineer at consumer-scale software",
+        "new_role": "Employee #1 / Founding Engineer at 10x Science",
+        "summary": "Andrew HunzekerHesed left consumer-scale software to join 10x Science as Employee #1 and founding engineer, focusing on building AI-native scientific analysis tools."
+      },
+      {
+        "source_urls": [
+          "https://ycombinator.com/blog/how-max-friedlander-became-founding-operations-at-petrarch"
+        ],
+        "outlets": [
+          "Y Combinator Blog"
+        ],
+        "cluster_id": "cl_9c969cbf5f91",
+        "published_at": "2026-10-30T00:00:00Z",
+        "confidence": 0.55,
+        "needs_review": true,
+        "grounding_notes": [
+          "Verified 'Max Friedlander' and 'Founding Operations' co-occur in +-1 sentence window.",
+          "Previous role 'Math student' not verified in +-1 sentence window for 'Max Friedlander'."
+        ],
+        "score": 0.0,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.2475,
+          "review_penalty": -0.25,
+          "total": 0.0
+        },
+        "section": "Talent / Leadership Moves",
+        "person": "Max Friedlander",
+        "previous_role": "Math student",
+        "new_role": "Founding Operations",
+        "summary": "Max Friedlander joined YC S26 startup Petrarch as founding operations, helping supply data for frontier AI labs."
+      }
+    ],
+    "Startups Hiring": [],
+    "Company Spotlight": [
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support"
         ],
         "outlets": [
           "TechCrunch Startups"
         ],
-        "cluster_id": "cl_86fd6c062347",
-        "published_at": "2026-12-12T07:45:00Z",
-        "confidence": 0.88,
+        "cluster_id": "cl_944250dbde8e",
+        "published_at": "2026-12-10T16:39:55Z",
+        "confidence": 0.85,
         "needs_review": false,
         "grounding_notes": [
-          "Verified 'Elena Vance' and 'Chief Technology Officer at Meridian Payments' co-occur in +-1 sentence window."
+          "Verified spotlight entity 'Instinct' in cluster source text."
         ],
-        "score": 0.6875,
+        "score": 0.4676,
         "score_breakdown": {
-          "recency": 0.2915,
+          "recency": 0.0851,
           "corroboration": 0.0,
-          "confidence": 0.396,
+          "confidence": 0.3825,
           "review_penalty": 0.0,
-          "total": 0.6875
+          "total": 0.4676
         },
-        "section": "Talent / Leadership Moves",
-        "person": "Elena Vance",
-        "previous_role": "VP of Infrastructure at Stripe",
-        "new_role": "Chief Technology Officer at Meridian Payments",
-        "summary": "Elena Vance leaves Stripe after six years to lead engineering and ledger infrastructure at Meridian Payments. Meridian Payments has appointed Elena Vance as Chief Technology Officer to oversee its global real-time treasury platform."
-      }
-    ],
-    "Startups Hiring": [
-      {
-        "source_urls": [
-          "https://latticeops.dev/careers"
-        ],
-        "outlets": [
-          "Hacker News"
-        ],
-        "cluster_id": "cl_dbb51a7a4e64",
-        "published_at": "2026-12-12T09:30:00Z",
-        "confidence": 0.86,
-        "needs_review": false,
-        "grounding_notes": [
-          "Verified 3 role(s) co-occurring with 'LatticeOps'."
-        ],
-        "score": 0.693,
-        "score_breakdown": {
-          "recency": 0.306,
-          "corroboration": 0.0,
-          "confidence": 0.387,
-          "review_penalty": 0.0,
-          "total": 0.693
-        },
-        "section": "Startups Hiring",
-        "company": "LatticeOps",
-        "stage": "Seed",
-        "notable_roles": [
-          "Founding Systems Engineer",
-          "Staff ML Engineer",
-          "Head of Product"
-        ],
-        "apply_or_source_url": "https://latticeops.dev/careers"
+        "section": "Company Spotlight",
+        "company": "Instinct",
+        "what_they_do": "Instinct provides an AI agent that is expanding its reach through a Google partnership, allowing users to interact with it via RCS in Google Messages without downloading a new app.",
+        "why_it_matters": "Integrating directly into Google Messages via RCS lowers the barrier to entry for users, demonstrating growing mainstream adoption and platform integration for conversational AI agents."
       },
       {
         "source_urls": [
-          "https://ycombinator.com/blog/quarrydb-hiring-founding-engineers"
+          "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss"
         ],
         "outlets": [
-          "Y Combinator Blog"
+          "TechCrunch Startups"
         ],
-        "cluster_id": "cl_15eab0f3c32a",
-        "published_at": "2026-12-12T06:40:00Z",
-        "confidence": 0.86,
+        "cluster_id": "cl_338c4c1d8c84",
+        "published_at": "2026-12-10T13:00:00Z",
+        "confidence": 0.85,
         "needs_review": false,
         "grounding_notes": [
-          "Verified 2 role(s) co-occurring with 'QuarryDB'."
+          "Verified spotlight entity 'Conduct' in cluster source text."
         ],
-        "score": 0.6699,
+        "score": 0.4594,
         "score_breakdown": {
-          "recency": 0.2829,
+          "recency": 0.0769,
           "corroboration": 0.0,
-          "confidence": 0.387,
+          "confidence": 0.3825,
           "review_penalty": 0.0,
-          "total": 0.6699
-        },
-        "section": "Startups Hiring",
-        "company": "QuarryDB",
-        "stage": "Seed",
-        "notable_roles": [
-          "Founding Distributed Systems Engineer",
-          "Developer Advocate"
-        ],
-        "apply_or_source_url": "https://quarrydb.io/jobs"
-      }
-    ],
-    "Company Spotlight": [
-      {
-        "source_urls": [
-          "https://ycombinator.com/blog/heliosforge-industrial-waste-heat"
-        ],
-        "outlets": [
-          "Y Combinator Blog"
-        ],
-        "cluster_id": "cl_a248b7452a5d",
-        "published_at": "2026-12-12T12:00:00Z",
-        "confidence": 0.84,
-        "needs_review": false,
-        "grounding_notes": [
-          "Verified spotlight entity 'HeliosForge' in cluster source text."
-        ],
-        "score": 0.706,
-        "score_breakdown": {
-          "recency": 0.328,
-          "corroboration": 0.0,
-          "confidence": 0.378,
-          "review_penalty": 0.0,
-          "total": 0.706
+          "total": 0.4594
         },
         "section": "Company Spotlight",
-        "company": "HeliosForge",
-        "what_they_do": "HeliosForge builds solid-state thermophotovoltaic modules that convert high-temperature industrial exhaust from steel mills and cement kilns directly into grid-ready electricity.",
-        "why_it_matters": "Heavy industry vents more than 20 percent of its primary thermal energy as unrecovered exhaust, and HeliosForge recovers up to 30 percent of that waste stream without steam turbines or water cooling."
+        "company": "Conduct",
+        "what_they_do": "AI-driven software modernization for enterprises, focusing on what AI coding tools miss.",
+        "why_it_matters": "The company's valuation has jumped 4.5-fold in less than six months to hit a $1.35B valuation as investors double down on its approach."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_ada9c56cad5a",
+        "published_at": "2026-12-06T21:42:49Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified spotlight entity 'Anything' in cluster source text."
+        ],
+        "score": 0.3893,
+        "score_breakdown": {
+          "recency": 0.0068,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3893
+        },
+        "section": "Company Spotlight",
+        "company": "Anything",
+        "what_they_do": "An AI app builder startup that offered vibe-coding tools before shutting down.",
+        "why_it_matters": "The company shut down its AI app builder just a year after reaching a $100M valuation and is recommending that customers migrate to rival Replit."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_4a2e47593504",
+        "published_at": "2026-12-06T16:32:36Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified spotlight entity 'Pangram' in cluster source text."
+        ],
+        "score": 0.3884,
+        "score_breakdown": {
+          "recency": 0.0059,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3884
+        },
+        "section": "Company Spotlight",
+        "company": "Pangram",
+        "what_they_do": "Develops AI-detection tools.",
+        "why_it_matters": "The company's CEO publicly acknowledges that the startup's AI-detection tool should not be treated as infallible, highlighting the limitations and challenges of AI detection technology."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus"
+        ],
+        "outlets": [
+          "TechCrunch Startups"
+        ],
+        "cluster_id": "cl_571f9d817930",
+        "published_at": "2026-12-04T08:50:43Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified spotlight entity 'Tech Zity Vilnius' in cluster source text."
+        ],
+        "score": 0.3838,
+        "score_breakdown": {
+          "recency": 0.0013,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3838
+        },
+        "section": "Company Spotlight",
+        "company": "Tech Zity Vilnius",
+        "what_they_do": "Converted a former textile factory in Lithuania into a tech campus, opening its first two buildings to accommodate growing startups.",
+        "why_it_matters": "It aims to become Europe's largest tech campus, supporting Lithuania's expanding startup ecosystem as companies scale and need physical workspace."
+      },
+      {
+        "source_urls": [
+          "https://techcrunch.com/2026/11/19/anthropic-rival-says-companies-can-mostly-skip-the-pricey-models"
+        ],
+        "outlets": [
+          "TechCrunch Venture"
+        ],
+        "cluster_id": "cl_633a67e2de20",
+        "published_at": "2026-11-20T00:26:03Z",
+        "confidence": 0.85,
+        "needs_review": false,
+        "grounding_notes": [
+          "Verified spotlight entity 'Fireworks AI' in cluster source text."
+        ],
+        "score": 0.3825,
+        "score_breakdown": {
+          "recency": 0.0,
+          "corroboration": 0.0,
+          "confidence": 0.3825,
+          "review_penalty": 0.0,
+          "total": 0.3825
+        },
+        "section": "Company Spotlight",
+        "company": "Fireworks AI",
+        "what_they_do": "Provides open source AI models as a cheaper alternative to expensive proprietary models like those from Anthropic.",
+        "why_it_matters": "Offers companies a cost-effective alternative to pricey models while addressing customer trust and security breaches."
       }
     ]
   },
   "stats": {
-    "run_id": "b0f4d933f699",
-    "mode": "offline",
-    "provider": "offline",
-    "model": "deterministic-v1",
-    "items_fetched": 10,
-    "duplicates_merged": 1,
-    "clusters_created": 9,
-    "irrelevant_dropped": 1,
-    "items_published": 8,
-    "items_flagged_review": 0,
-    "estimated_input_tokens": 0,
-    "estimated_output_tokens": 0,
-    "estimated_cost_usd": 0.0,
-    "duration_seconds": 0.1723,
-    "generated_at": "2026-12-12T17:42:24.369926Z"
+    "run_id": "124a2f05cad5",
+    "mode": "live",
+    "provider": "gemini+groq",
+    "model": "gemini-3.5-flash-lite, gemini-4-hydrogen, openai/gpt-oss-20b",
+    "items_fetched": 49,
+    "duplicates_merged": 2,
+    "clusters_created": 47,
+    "irrelevant_dropped": 17,
+    "items_published": 30,
+    "items_flagged_review": 7,
+    "estimated_input_tokens": 20463,
+    "estimated_output_tokens": 6822,
+    "estimated_cost_usd": 0.004891,
+    "duration_seconds": 208.6738,
+    "generated_at": "2026-12-12T19:37:04.845505Z"
   },
-  "markdown": "# SignalLedger Startup Intelligence Digest — 2026-12-12\n\n**Edition ID:** `ed_20261212_174224_b0f4d9` | **Generated:** `2026-12-12T17:42:24.369926+00:00` | **Mode:** `offline` (`offline` / `deterministic-v1`)\n\n## Run Telemetry\n\n| Metric | Value |\n| --- | --- |\n| Items Fetched | 10 |\n| Duplicates Merged | 1 |\n| Clusters Created | 9 |\n| Irrelevant Dropped | 1 |\n| Items Published | 8 |\n| Items Flagged for Review | 0 |\n| Estimated Input Tokens | 0 |\n| Estimated Output Tokens | 0 |\n| Estimated Cost (USD) | $0.000000 |\n\n## Fundraising\n\n### [VERIFIED] AetherCompute — $18M Series A\n- **Investors:** Sequoia, Benchmark\n- **Summary:** AetherCompute closed an $18 million Series A from Sequoia Capital and Benchmark to build photonic inference chips for AI data centers. Discussion on Hacker News highlights optical interconnect latency gains.\n- **Score:** `0.9185` | **Confidence:** `0.93` (recency=0.350, corroboration=0.150, penalty=0.00)\n- **Sources (Hacker News, TechCrunch Startups): [https://news.ycombinator.com/item?id=42391001](https://news.ycombinator.com/item?id=42391001) | [https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a](https://techcrunch.com/2026/12/12/aethercompute-raises-18m-series-a)**\n- **Grounding Notes:** Verified 'AetherCompute' and '$18M' (18m) co-occur in +-1 sentence window.\n\n### [VERIFIED] VeloGrid — $20M Series A\n- **Investors:** Accel, Lowercarbon Capital\n- **Summary:** VeloGrid has raised a $20 million Series A led by Accel and Lowercarbon Capital to coordinate utility-scale battery dispatch across congested transmission corridors.\n- **Score:** `0.7158` | **Confidence:** `0.88` (recency=0.320, corroboration=0.000, penalty=0.00)\n- **Sources (Hacker News): [https://velogrid.io/blog/series-a-announcement](https://velogrid.io/blog/series-a-announcement)**\n- **Grounding Notes:** Verified 'VeloGrid' and '$20M' (20m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Kestrel Robotics — $20M Series A\n- **Investors:** Founders Fund\n- **Summary:** Kestrel Robotics raised a $20M Series A round led by Founders Fund to deploy autonomous inventory drones across cold-chain logistics hubs. Kestrel Robotics has secured a $20 million Series A led by Founders Fund and Lux Capital to scale autonomous aerial inventory scanning in refrigerated distribution centers.\n- **Score:** `0.6936` | **Confidence:** `0.88` (recency=0.298, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a](https://techcrunch.com/2026/12/12/kestrel-robotics-raises-20m-series-a)**\n- **Grounding Notes:** Verified 'Kestrel Robotics' and '$20M' (20m) co-occur in +-1 sentence window.\n\n### [VERIFIED] CinderBio — $18 million Series A\n- **Investors:** BioVentures\n- **Summary:** CinderBio secures $18 million in Series A capital backed by BioVentures to commercialize heat-tolerant enzymes. CinderBio announced an $18 million Series A financing round to expand its computational enzyme foundry for sustainable chemical manufacturing.\n- **Score:** `0.6006` | **Confidence:** `0.88` (recency=0.205, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a](https://techcrunch.com/2026/12/11/cinderbio-raises-18m-series-a)**\n- **Grounding Notes:** Verified 'CinderBio' and '$18 million' (18m) co-occur in +-1 sentence window.\n\n## Talent / Leadership Moves\n\n### [VERIFIED] Elena Vance — Chief Technology Officer at Meridian Payments\n- **Previous Role:** VP of Infrastructure at Stripe\n- **Summary:** Elena Vance leaves Stripe after six years to lead engineering and ledger infrastructure at Meridian Payments. Meridian Payments has appointed Elena Vance as Chief Technology Officer to oversee its global real-time treasury platform.\n- **Score:** `0.6875` | **Confidence:** `0.88` (recency=0.291, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto](https://techcrunch.com/2026/12/12/elena-vance-joins-meridian-payments-cto)**\n- **Grounding Notes:** Verified 'Elena Vance' and 'Chief Technology Officer at Meridian Payments' co-occur in +-1 sentence window.\n\n## Startups Hiring\n\n### [VERIFIED] LatticeOps (Seed)\n- **Notable Roles:** Founding Systems Engineer, Staff ML Engineer, Head of Product\n- **Apply / Source:** [https://latticeops.dev/careers](https://latticeops.dev/careers)\n- **Score:** `0.6930` | **Confidence:** `0.86` (recency=0.306, corroboration=0.000, penalty=0.00)\n- **Sources (Hacker News): [https://latticeops.dev/careers](https://latticeops.dev/careers)**\n- **Grounding Notes:** Verified 3 role(s) co-occurring with 'LatticeOps'.\n\n### [VERIFIED] QuarryDB (Seed)\n- **Notable Roles:** Founding Distributed Systems Engineer, Developer Advocate\n- **Apply / Source:** [https://quarrydb.io/jobs](https://quarrydb.io/jobs)\n- **Score:** `0.6699` | **Confidence:** `0.86` (recency=0.283, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/quarrydb-hiring-founding-engineers](https://ycombinator.com/blog/quarrydb-hiring-founding-engineers)**\n- **Grounding Notes:** Verified 2 role(s) co-occurring with 'QuarryDB'.\n\n## Company Spotlight\n\n### [VERIFIED] HeliosForge\n- **What They Do:** HeliosForge builds solid-state thermophotovoltaic modules that convert high-temperature industrial exhaust from steel mills and cement kilns directly into grid-ready electricity.\n- **Why It Matters:** Heavy industry vents more than 20 percent of its primary thermal energy as unrecovered exhaust, and HeliosForge recovers up to 30 percent of that waste stream without steam turbines or water cooling.\n- **Score:** `0.7060` | **Confidence:** `0.84` (recency=0.328, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/heliosforge-industrial-waste-heat](https://ycombinator.com/blog/heliosforge-industrial-waste-heat)**\n- **Grounding Notes:** Verified spotlight entity 'HeliosForge' in cluster source text.\n"
+  "markdown": "# SignalLedger Startup Intelligence Digest — 2026-12-12\n\n**Edition ID:** `ed_20261212_193704_124a2f` | **Generated:** `2026-12-12T19:37:04.845505+00:00` | **Mode:** `live` (`gemini+groq` / `gemini-3.5-flash-lite, gemini-4-hydrogen, openai/gpt-oss-20b`)\n\n## Run Telemetry\n\n| Metric | Value |\n| --- | --- |\n| Items Fetched | 49 |\n| Duplicates Merged | 2 |\n| Clusters Created | 47 |\n| Irrelevant Dropped | 17 |\n| Items Published | 30 |\n| Items Flagged for Review | 7 |\n| Estimated Input Tokens | 20463 |\n| Estimated Output Tokens | 6822 |\n| Estimated Cost (USD) | $0.004891 |\n\n## Fundraising\n\n### [VERIFIED] Prime Minute — $24.5M Unknown\n- **Investors:** Undisclosed\n- **Summary:** Prime Minute, a startup founded by ex-special forces and military veterans, has raised $24.5M to bring military tactics to disasters, specifically aiming to tackle wildfires by dropping self-steering canisters of water or foam from high altitudes.\n- **Score:** `0.5065` | **Confidence:** `0.85` (recency=0.124, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/ex-special-forces-founders-raise-24-5m-to-bring-military-tactics-to-disasters](https://techcrunch.com/2026/12/10/ex-special-forces-founders-raise-24-5m-to-bring-military-tactics-to-disasters)**\n- **Grounding Notes:** Verified 'Prime Minute' and '$24.5M' (24.5m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Runlayer — $90M Preemptive\n- **Investors:** Iconiq, Satya Nadella, Mustafa Suleyman\n- **Summary:** Runlayer secured $90 million in a preemptive funding round that came together in under a week, marking the startup's third round in a year and bringing its total funding to $132 million.\n- **Score:** `0.4824` | **Confidence:** `0.85` (recency=0.100, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman](https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman)**\n- **Grounding Notes:** Verified 'Runlayer' and '$90M' (90m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Rogo — $400 million Series E\n- **Investors:** Bessemer Venture Partners, General Catalyst\n- **Summary:** Rogo, an AI fintech startup providing financial analysis tools for investment banks and money managers, has raised a $400 million Series E round at a $3.75 billion valuation, co-led by Bessemer Venture Partners and General Catalyst.\n- **Score:** `0.4790` | **Confidence:** `0.85` (recency=0.097, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise](https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise)**\n- **Grounding Notes:** Verified 'Rogo' and '$400 million' (400m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Sunflower — $4.2 million Seed\n- **Investors:** Undisclosed\n- **Summary:** Sunflower has secured $4.2 million in seed funding for its AI email app designed to personalize inboxes, reduce clutter, and assist users in responding with their own voice.\n- **Score:** `0.4645` | **Confidence:** `0.85` (recency=0.082, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place](https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place)**\n- **Grounding Notes:** Verified 'Sunflower' and '$4.2 million' (4.2m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Exa — $500M Series unknown\n- **Investors:** Undisclosed\n- **Summary:** AI search startup Exa has raised $500 million at a $7 billion valuation, representing a 3x bump in seven months.\n- **Score:** `0.4294` | **Confidence:** `0.85` (recency=0.047, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months](https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months)**\n- **Grounding Notes:** Verified 'Exa' and '$500M' (500m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Hercules — $41M Unknown\n- **Investors:** General Catalyst, a16z\n- **Summary:** Hercules, founded by the creator of Fig, has raised $41M backed by General Catalyst and a16z to help businesses replace off-the-shelf software with AI-generated custom applications.\n- **Score:** `0.4266` | **Confidence:** `0.85` (recency=0.044, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses](https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses)**\n- **Grounding Notes:** Verified 'Hercules' and '$41M' (41m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Karta — $50M Series B\n- **Investors:** Norwest, Galaxy Ventures, Illuminate, Canary, F-Prime, VanEck\n- **Summary:** Karta has raised a $50 million Series B funding round led by Norwest, with participation from Galaxy Ventures, Illuminate, Canary, F-Prime, and VanEck, to help wealthy foreigners use American credit cards.\n- **Score:** `0.4263` | **Confidence:** `0.85` (recency=0.044, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/09/karta-raises-50m-series-b-to-help-rich-foreigners-use-american-credit-cards](https://techcrunch.com/2026/12/09/karta-raises-50m-series-b-to-help-rich-foreigners-use-american-credit-cards)**\n- **Grounding Notes:** Verified 'Karta' and '$50M' (50m) co-occur in +-1 sentence window.\n\n### [VERIFIED] AgentPhone — $4.5M Seed\n- **Investors:** Undisclosed\n- **Summary:** The YC-backed startup has raised $4.5 million to provide AI agents with their own phone numbers, allowing them to sign themselves up and communicate across multiple messaging platforms.\n- **Score:** `0.4247` | **Confidence:** `0.85` (recency=0.042, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers](https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers)**\n- **Grounding Notes:** Verified 'AgentPhone' and '$4.5M' (4.5m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Mecka — $126M Unknown\n- **Investors:** Undisclosed\n- **Summary:** Robotics startup Mecka raises $126M at a $1.4B valuation just two months after its previous round to sell data to AI labs for robot model design.\n- **Score:** `0.4092` | **Confidence:** `0.85` (recency=0.027, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round](https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round)**\n- **Grounding Notes:** Verified 'Mecka' and '$126M' (126m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Mottu — $125M Series Unknown\n- **Investors:** Uber\n- **Summary:** Brazilian motorcycle rental startup Mottu has raised $125 million in a funding round led by Uber, valuing the company at $1.2 billion and making it Brazil's newest unicorn.\n- **Score:** `0.4058` | **Confidence:** `0.85` (recency=0.023, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal](https://techcrunch.com/2026/12/08/uber-backs-brazils-newest-unicorn-mottu-in-125m-deal)**\n- **Grounding Notes:** Verified 'Mottu' and '$125M' (125m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Bites — $6M Seed\n- **Investors:** Undisclosed\n- **Summary:** Bites, an AI-native food-ordering startup co-founded by a Grubhub co-founder, has raised $6 million to disrupt online food ordering by connecting consumers directly with restaurants via its app and AI assistants.\n- **Score:** `0.4033` | **Confidence:** `0.85` (recency=0.021, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million](https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million)**\n- **Grounding Notes:** Verified 'Bites' and '$6M' (6m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Aries Global — $500M Nondilutive\n- **Investors:** General Catalyst\n- **Summary:** AI rollup startup Aries Global has secured $500M in nondilutive funding from General Catalyst to pursue much larger deals by acquiring and overhauling established software companies with AI.\n- **Score:** `0.3827` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Venture): [https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst)**\n- **Grounding Notes:** Verified 'Aries Global' and '$500M' (500m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Payhawk — $280M Series unknown\n- **Investors:** Undisclosed\n- **Summary:** Spend management platform Payhawk has announced a $280M raise at a $2B valuation, bringing its enterprise financial management platform and AI-driven expense tracking to new milestones.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Venture): [https://techcrunch.com/2026/11/18/spend-management-platform-payhawk-announces-280m-raise-2b-valuation](https://techcrunch.com/2026/11/18/spend-management-platform-payhawk-announces-280m-raise-2b-valuation)**\n- **Grounding Notes:** Verified 'Payhawk' and '$280M' (280m) co-occur in +-1 sentence window.\n\n### [VERIFIED] Starfire Ventures — $200M new fund\n- **Investors:** Undisclosed\n- **Summary:** Serena Williams and longtime business partner Beth Ferreira announced the launch of an early-stage firm called Starfire Ventures, targeting $200 million for its new fund while winding down their previous VC firm.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Venture): [https://techcrunch.com/2026/11/16/serena-williams-winds-down-her-vc-firm-launches-new-fund-targets-200m](https://techcrunch.com/2026/11/16/serena-williams-winds-down-her-vc-firm-launches-new-fund-targets-200m)**\n- **Grounding Notes:** Verified 'Starfire Ventures' and '$200M' (200m) co-occur in +-1 sentence window.\n\n### [NEEDS REVIEW] Formal — $35M Series A\n- **Investors:** a16z, Thrive\n- **Summary:** Formal, founded by Mokhtar Bacha, has raised $35M from a16z and Thrive to solve AI's fundamental cybersecurity problem by clamping down on what AI agents are allowed to do at the network layer.\n- **Score:** `0.0000` | **Confidence:** `0.50` (recency=0.022, corroboration=0.000, penalty=-0.25)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem](https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem)**\n- **Grounding Notes:** Amount '$35M' (35m) could not be verified as 'Formal's raise within a +-1 sentence window (possible investor fund or cross-entity misattribution).\n\n## Talent / Leadership Moves\n\n### [VERIFIED] David Mount — employee #2 at 10x Science\n- **Previous Role:** veteran engineer\n- **Summary:** David Mount, a veteran engineer, rejoined YC W26 startup 10x Science as its second employee, marking his second tenure at the company.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science](https://ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science)**\n- **Grounding Notes:** Verified 'David Mount' and 'employee #2 at 10x Science' co-occur in +-1 sentence window.\n\n### [VERIFIED] Yair Alon — Founding Researcher at Poetiq\n- **Previous Role:** Google Research and DeepMind\n- **Summary:** Yair Alon, known for his work on Portrait Mode at Google and 10 years at Google Research and DeepMind, has joined Poetiq as a founding researcher to build self-improving AI.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-yair-alon-went-from-building-portrait-mode-at-google-to-founding-researcher-at-poetiq](https://ycombinator.com/blog/how-yair-alon-went-from-building-portrait-mode-at-google-to-founding-researcher-at-poetiq)**\n- **Grounding Notes:** Verified 'Yair Alon' and 'Founding Researcher at Poetiq' co-occur in +-1 sentence window.\n\n### [VERIFIED] Varsha Parthasarathy — Engineer #1 at Flex\n- **Previous Role:** Engineer at Lyft's self-driving division\n- **Summary:** Varsha Parthasarathy joined Flex as its first engineer after experiencing the problem of fixing HSA/FSA payments firsthand, transitioning from Lyft's self-driving division.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-varsha-parthasarathy-became-engineer-1-at-flex-four-months-postpartum-chasing-a-problem-shed-lived](https://ycombinator.com/blog/how-varsha-parthasarathy-became-engineer-1-at-flex-four-months-postpartum-chasing-a-problem-shed-lived)**\n- **Grounding Notes:** Verified 'Varsha Parthasarathy' and 'Engineer #1 at Flex' co-occur in +-1 sentence window.\n\n### [NEEDS REVIEW] Harsh Vardhan Goenka — Founding Engineer #1\n- **Previous Role:** Competitive programmer / ICPC World Finals participant\n- **Summary:** Harsh Vardhan Goenka joined Y Combinator-backed startup Kalpa Labs as founding engineer #1, focusing on building generalist audio models.\n- **Score:** `0.3475` | **Confidence:** `0.55` (recency=0.350, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-harsh-vardhan-goenka-became-founding-engineer-1-at-kalpa-labs](https://ycombinator.com/blog/how-harsh-vardhan-goenka-became-founding-engineer-1-at-kalpa-labs)**\n- **Grounding Notes:** Verified 'Harsh Vardhan Goenka' and 'Founding Engineer #1' co-occur in +-1 sentence window.; Previous role 'Competitive programmer / ICPC World Finals participant' not verified in +-1 sentence window for 'Harsh Vardhan Goenka'.\n\n### [NEEDS REVIEW] Steven Basart — First Engineer at Beacon Health\n- **Previous Role:** Dropout of a YC batch\n- **Summary:** Steven Basart joined Beacon Health as its first engineer after dropping out of a YC batch, building an internal programming language and doing whatever it takes for the healthcare startup.\n- **Score:** `0.3475` | **Confidence:** `0.55` (recency=0.350, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-steven-basart-forced-his-way-into-beacon-health-and-became-its-first-engineer](https://ycombinator.com/blog/how-steven-basart-forced-his-way-into-beacon-health-and-became-its-first-engineer)**\n- **Grounding Notes:** Verified 'Steven Basart' and 'First Engineer at Beacon Health' co-occur in +-1 sentence window.; Previous role 'Dropout of a YC batch' not verified in +-1 sentence window for 'Steven Basart'.\n\n### [NEEDS REVIEW] Daniel Zeltser — First engineer hire (employee #2) at Beacon Health\n- **Previous Role:** Duke\n- **Summary:** Daniel Zeltser left Duke to join Beacon Health as employee #2 and its first engineer hire, where he builds AI agents to prevent patient care from falling through the cracks.\n- **Score:** `0.3250` | **Confidence:** `0.50` (recency=0.350, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-daniel-zeltser-cold-emailed-his-way-to-employee-2-at-beacon-health](https://ycombinator.com/blog/how-daniel-zeltser-cold-emailed-his-way-to-employee-2-at-beacon-health)**\n- **Grounding Notes:** Role 'First engineer hire (employee #2) at Beacon Health' does not cleanly co-occur with 'Daniel Zeltser' in +-1 sentence window (possible role misattribution).\n\n### [NEEDS REVIEW] Dylan Anderson — Founding Engineer\n- **Previous Role:** Software Engineer (based in Minnesota)\n- **Summary:** Dylan Anderson moved from Minnesota to San Francisco to join Adam (W25) as their first engineer, building AI agents for CAD software.\n- **Score:** `0.0000` | **Confidence:** `0.55` (recency=0.000, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-dylan-anderson-became-founding-engineer-at-adam](https://ycombinator.com/blog/how-dylan-anderson-became-founding-engineer-at-adam)**\n- **Grounding Notes:** Verified 'Dylan Anderson' and 'Founding Engineer' co-occur in +-1 sentence window.; Previous role 'Software Engineer (based in Minnesota)' not verified in +-1 sentence window for 'Dylan Anderson'.\n\n### [NEEDS REVIEW] Andrew HunzekerHesed — Employee #1 / Founding Engineer at 10x Science\n- **Previous Role:** Principal Engineer at consumer-scale software\n- **Summary:** Andrew HunzekerHesed left consumer-scale software to join 10x Science as Employee #1 and founding engineer, focusing on building AI-native scientific analysis tools.\n- **Score:** `0.0000` | **Confidence:** `0.50` (recency=0.000, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-andrew-hunzekerhesed-became-employee-1-at-10x-science](https://ycombinator.com/blog/how-andrew-hunzekerhesed-became-employee-1-at-10x-science)**\n- **Grounding Notes:** Role 'Employee #1 / Founding Engineer at 10x Science' does not cleanly co-occur with 'Andrew HunzekerHesed' in +-1 sentence window (possible role misattribution).\n\n### [NEEDS REVIEW] Max Friedlander — Founding Operations\n- **Previous Role:** Math student\n- **Summary:** Max Friedlander joined YC S26 startup Petrarch as founding operations, helping supply data for frontier AI labs.\n- **Score:** `0.0000` | **Confidence:** `0.55` (recency=0.000, corroboration=0.000, penalty=-0.25)\n- **Sources (Y Combinator Blog): [https://ycombinator.com/blog/how-max-friedlander-became-founding-operations-at-petrarch](https://ycombinator.com/blog/how-max-friedlander-became-founding-operations-at-petrarch)**\n- **Grounding Notes:** Verified 'Max Friedlander' and 'Founding Operations' co-occur in +-1 sentence window.; Previous role 'Math student' not verified in +-1 sentence window for 'Max Friedlander'.\n\n## Startups Hiring\n\n_No verified signals in this section for this edition._\n\n## Company Spotlight\n\n### [VERIFIED] Instinct\n- **What They Do:** Instinct provides an AI agent that is expanding its reach through a Google partnership, allowing users to interact with it via RCS in Google Messages without downloading a new app.\n- **Why It Matters:** Integrating directly into Google Messages via RCS lowers the barrier to entry for users, demonstrating growing mainstream adoption and platform integration for conversational AI agents.\n- **Score:** `0.4676` | **Confidence:** `0.85` (recency=0.085, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support](https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support)**\n- **Grounding Notes:** Verified spotlight entity 'Instinct' in cluster source text.\n\n### [VERIFIED] Conduct\n- **What They Do:** AI-driven software modernization for enterprises, focusing on what AI coding tools miss.\n- **Why It Matters:** The company's valuation has jumped 4.5-fold in less than six months to hit a $1.35B valuation as investors double down on its approach.\n- **Score:** `0.4594` | **Confidence:** `0.85` (recency=0.077, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss](https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss)**\n- **Grounding Notes:** Verified spotlight entity 'Conduct' in cluster source text.\n\n### [VERIFIED] Anything\n- **What They Do:** An AI app builder startup that offered vibe-coding tools before shutting down.\n- **Why It Matters:** The company shut down its AI app builder just a year after reaching a $100M valuation and is recommending that customers migrate to rival Replit.\n- **Score:** `0.3893` | **Confidence:** `0.85` (recency=0.007, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation)**\n- **Grounding Notes:** Verified spotlight entity 'Anything' in cluster source text.\n\n### [VERIFIED] Pangram\n- **What They Do:** Develops AI-detection tools.\n- **Why It Matters:** The company's CEO publicly acknowledges that the startup's AI-detection tool should not be treated as infallible, highlighting the limitations and challenges of AI detection technology.\n- **Score:** `0.3884` | **Confidence:** `0.85` (recency=0.006, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible](https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible)**\n- **Grounding Notes:** Verified spotlight entity 'Pangram' in cluster source text.\n\n### [VERIFIED] Tech Zity Vilnius\n- **What They Do:** Converted a former textile factory in Lithuania into a tech campus, opening its first two buildings to accommodate growing startups.\n- **Why It Matters:** It aims to become Europe's largest tech campus, supporting Lithuania's expanding startup ecosystem as companies scale and need physical workspace.\n- **Score:** `0.3838` | **Confidence:** `0.85` (recency=0.001, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Startups): [https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus](https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus)**\n- **Grounding Notes:** Verified spotlight entity 'Tech Zity Vilnius' in cluster source text.\n\n### [VERIFIED] Fireworks AI\n- **What They Do:** Provides open source AI models as a cheaper alternative to expensive proprietary models like those from Anthropic.\n- **Why It Matters:** Offers companies a cost-effective alternative to pricey models while addressing customer trust and security breaches.\n- **Score:** `0.3825` | **Confidence:** `0.85` (recency=0.000, corroboration=0.000, penalty=0.00)\n- **Sources (TechCrunch Venture): [https://techcrunch.com/2026/11/19/anthropic-rival-says-companies-can-mostly-skip-the-pricey-models](https://techcrunch.com/2026/11/19/anthropic-rival-says-companies-can-mostly-skip-the-pricey-models)**\n- **Grounding Notes:** Verified spotlight entity 'Fireworks AI' in cluster source text.\n"
 }
